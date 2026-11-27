@@ -1,0 +1,1083 @@
+{% load static %}<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>reqcheck — проверка требований</title>
+<meta name="color-scheme" content="dark light">
+<script>
+  /* set the theme before first paint: saved choice, else the OS preference */
+  (function () { var t = "dark"; try { t = localStorage.getItem("rq.theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"); } catch (e) {} document.documentElement.dataset.theme = t; })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="stylesheet" href="{% static 'runs/styles.css' %}">
+<!-- {% verbatim %} -->
+<style type="text/tailwindcss">
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --color-carbon: #080B0F;
+  --color-panel: #0E131A;
+  --color-raised: #141B24;
+  --color-line: #1F2835;
+  --color-line-strong: #2C3746;
+  --color-ink: #E6EBF2;
+  --color-fog: #8C97A6;
+  --color-mute: #5A6575;
+  --color-ice: #BFE3FF;
+  --color-crit: #FF5470;
+  --color-major: #F5A524;
+  --color-minor: #7AA2F7;
+  --color-ok: #3DD68C;
+  --text-micro: 0.71875rem;
+  --text-micro--line-height: 1.4;
+}
+</style>
+</head>
+<body class="grid-bg min-h-screen bg-carbon font-sans text-[14px] leading-[1.55] text-ink">
+  <a href="#view" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-ice focus:px-3 focus:py-2 focus:text-carbon">Skip to content</a>
+
+  <header id="topbar" class="no-print sticky top-0 z-30 border-b border-line/80 bg-carbon/75 backdrop-blur-xl"></header>
+  <main id="view" class="mx-auto w-full max-w-[1440px] px-4 pb-24 pt-8 sm:px-6 lg:px-10" aria-live="polite"></main>
+  <div id="toast-root" class="no-print"></div>
+
+<script type="application/json" id="demo-data">{"passport":{"document_title":"Уведомление о расходах по карте","document_name":"requirements.md","document_format":"md","document_lines":199,"document_sha256":"bf5dd41f412a65fca0e7d3f0ba889773e7039c294fb95035fc2483921fbd57d4","date":"2026-11-27 22:20:52 +0500","model":"gemini-3.5-flash","model_requested":"gemini-3.7-flash","model_version":"gemini-3.6-flash","models_used":["gemini-3.5-flash"],"temperature":0.0,"seed":42,"response_schema":true,"agent_version":"v2.2.1 (git unavailable)","segmentation_method":"LLM (модель выделяет требования, затем сверка цитат с текстом и страховка по идентификаторам)","llm_calls":14,"llm_cache_hits":0,"llm_retries":2,"duration_s":892.8,"complete":true,"report_lang":"ru","severity_policy_raised":4},"verification":{"enabled":true,"checked":33,"confirmed":21,"downgraded":3,"rejected":9},"dropped":{"count":0},"summary":{"requirements":40,"requirements_with_defects":21,"unchecked":0,"findings_total":39,"findings_req":25,"findings_set":14,"by_severity":{"critical":9,"major":19,"minor":11},"by_criterion":{"AMBIGUITY":4,"INCOMPLETE":16,"NON_ATOMIC":4,"INCORRECT":6,"CONTRADICTION":8,"GAP":1}},"verdict":{"code":"no","answer":"нет, не в текущем виде","text":"В документе найдено критичных дефектов: 9. Пока они не исправлены, требования нельзя однозначно реализовать и протестировать: разработчики и тестировщики истолкуют их по-разному.","priority":["[D-026, критично] R-006 (Ф-2), R-014: Уточнить формулировку Ф-2: учитывается дата совершения транзакции клиентом или дата клиринга/обработки операции процессором. Привести пример в таблице критериев приемки в соответствие с правилом.","[D-014, критично] R-014: Изменить ожидаемый результат на «Январский счётчик вырос на 4 000 ₸» либо скорректировать дату совершения покупки на 1 февраля.","[D-029, критично] R-028, R-029: Удалить заголовок Content-Type для запросов без тела или перенести передачу параметров из Query в тело запроса формата JSON.","[D-019, критично] R-030: Исключить упоминание статуса 201 для GET-метода и возвращать HTTP 400 Bad Request вместо HTTP 200 при ошибке валидации данных (result: ERROR).","[D-023, критично] R-035: Исключить возврат результата ERROR из HTTP status 200. Ошибки валидации данных следует возвращать с соответствующим HTTP-кодом ошибки (например, 400 Bad Request).","[D-030, критично] R-020, R-035, R-036: Определить единый подход к обработке ошибок: возвращать статус 400 Bad Request с описанием ошибки в теле вместо 200 OK с result: ERROR.","[D-031, критично] R-038, R-040: Изменить заголовок секции на 404 (Not Found) либо явно описать случаи, когда возвращается код 403, а когда — 404."]},"warnings":["Модель gemini-3.7-flash временно перегружена (503); дальше использовалась gemini-3.5-flash."],"set_properties":[{"property":"Полнота (complete)","std":"29148 5.2.6; IEEE 830 4.3.3","status":"нарушения: критично","findings":["D-027","D-032","D-033","D-034","D-036","D-037","D-038","D-039"]},{"property":"Согласованность (consistent)","std":"29148 5.2.6; IEEE 830 4.3.4","status":"нарушения: критично","findings":["D-026","D-029","D-030","D-031","D-035"]},{"property":"Реализуемость (feasible)","std":"29148 5.2.6","status":"нарушений не выявлено","findings":[]},{"property":"Понятность (comprehensible)","std":"29148 5.2.6","status":"нарушений не выявлено","findings":[]},{"property":"Возможность валидации (able to be validated)","std":"29148 5.2.6; IEEE 830 4.3.6","status":"нарушения: критично","findings":["D-028"]},{"property":"Трассируемость (traceable)","std":"IEEE 830 4.3.8","status":"нарушений не выявлено","findings":[]}],"segments":[{"rid":"R-001","doc_id":null,"kind":"other","summary":"Цель информирования клиента о бюджете","quote":"Дать клиенту возможность узнать о достижении личного бюджета в момент покупки.","line_start":23,"line_end":23},{"rid":"R-002","doc_id":null,"kind":"other","summary":"Архитектурная схема взаимодействия сервисов","quote":"Мобильное приложение → сервис настроек. Карточный процессинг → учёт расходов → сервис push.","line_start":26,"line_end":26},{"rid":"R-003","doc_id":null,"kind":"ui","summary":"Интерфейс экрана уведомлений и расходов","quote":"Карты → Расходы → Уведомления. На экране видны переключатель, поле «Порог, ₸», сумма за месяц и кнопка «Сохранить». При ошибке ввода сообщение появляется под полем.","line_start":29,"line_end":29},{"rid":"R-004","doc_id":null,"kind":"process","summary":"Процесс обработки покупки и проверки порога","quote":"Проведение покупки → пересчёт расходов → проверка порога → при достижении отправка push → завершение.","line_start":34,"line_end":34},{"rid":"R-005","doc_id":"Ф-1","kind":"functional","summary":"Установка и диапазон значения порога расходов","quote":"Ф-1. Держатель активной карты KZT задаёт целый порог от 1 000 до 1 000 000 ₸ включительно. По умолчанию уведомление выключено.","line_start":37,"line_end":37},{"rid":"R-006","doc_id":"Ф-2","kind":"functional","summary":"Правила расчёта ежемесячных расходов по операциям","quote":"Ф-2. Месяц определяется по дате совершения покупки в Алматы. В расходы входят проведённые покупки. Возврат уменьшает расходы месяца исходной покупки. Переводы и снятие наличных исключаются.","line_start":38,"line_end":38},{"rid":"R-007","doc_id":"Ф-3","kind":"functional","summary":"Условия отправки push-уведомления при превышении порога","quote":"Ф-3. Когда расходы переходят от суммы ниже порога к сумме, равной порогу или выше, клиент получает push. На карту приходится максимум один такой push за календарный месяц.","line_start":39,"line_end":39},{"rid":"R-008","doc_id":"Ф-4","kind":"functional","summary":"Поведение накопленной суммы при изменении порога","quote":"Ф-4. При изменении порога накопленная сумма сохраняется. Если она ниже нового порога, следующее достижение вызывает push независимо от истории предыдущей настройки.","line_start":40,"line_end":40},{"rid":"R-009","doc_id":null,"kind":"process","summary":"Последовательность взаимодействия сервисов при покупке","quote":"Процессинг → сервис расходов: проведена покупка. Сервис расходов → настройки: получить порог карты. Сервис расходов → push: передать последние четыре цифры карты и сумму при достижении порога.","line_start":43,"line_end":43},{"rid":"R-010","doc_id":null,"kind":"nonfunctional","summary":"Срок отправки push-уведомления после события","quote":"Сервис передаёт push на отправку в течение минуты после получения события.","line_start":46,"line_end":46},{"rid":"R-011","doc_id":null,"kind":"data","summary":"Состав и форматы хранимых данных","quote":"Хранить идентификатор карты, месяц, идентификатор операции, сумму покупки в тиынах, признак отправки и порог в тенге.","line_start":49,"line_end":49},{"rid":"R-012","doc_id":null,"kind":"integration","summary":"Интеграция с REST API и идемпотентность событий","quote":"Приложение читает и сохраняет настройки через дочерний документ «Уведомление о расходах по карте — REST API». Повторная доставка одного события процессинга сохраняет исходный итог.","line_start":52,"line_end":52},{"rid":"R-013","doc_id":null,"kind":"acceptance","summary":"Критерий приемки при достижении порога","quote":"Расходы 48 500 ₸, порог 50 000 ₸ Провести покупку на 1 500 ₸ Итог 50 000 ₸ и один push","line_start":63,"line_end":63},{"rid":"R-014","doc_id":null,"kind":"acceptance","summary":"Критерий приемки для перехода календарного месяца","quote":"Покупка 31 января в 23:58 на 4 000 ₸ Провести 1 февраля в 00:03 по Алматы Февральский счётчик вырос на 4 000 ₸","line_start":64,"line_end":64},{"rid":"R-015","doc_id":null,"kind":"acceptance","summary":"Критерий приемки для операции перевода средств","quote":"Расходы 19 900 ₸, порог 20 000 ₸ Перевести 500 ₸ Счётчик показывает 19 900 ₸","line_start":65,"line_end":65},{"rid":"R-016","doc_id":null,"kind":"api","summary":"Проверка пользовательской сессии в REST API","quote":"1. Проверить пользовательскую сессию.","line_start":117,"line_end":117},{"rid":"R-017","doc_id":null,"kind":"api","summary":"Проверка принадлежности карты клиенту","quote":"2. Проверить принадлежность карты клиенту.","line_start":118,"line_end":118},{"rid":"R-018","doc_id":null,"kind":"api","summary":"Проверка суммы и состояния переключателя","quote":"3. Проверить сумму и переключатель.","line_start":119,"line_end":119},{"rid":"R-019","doc_id":null,"kind":"api","summary":"Обновление настройки порога и возврат результата","quote":"4. Заменить настройку и вернуть результат сохранения.","line_start":120,"line_end":120},{"rid":"R-020","doc_id":null,"kind":"api","summary":"Обработка ошибки при отклонении суммы порога","quote":"5. При отклонении суммы вернуть прежнее состояние и результат ERROR.","line_start":121,"line_end":121},{"rid":"R-021","doc_id":null,"kind":"api","summary":"Требование целого значения порога в тенге","quote":"1. Целое число тенге, обе границы включены.","line_start":124,"line_end":124},{"rid":"R-022","doc_id":null,"kind":"api","summary":"Перезапись действующей настройки при сохранении","quote":"2. Повторное сохранение заменяет действующую настройку.","line_start":125,"line_end":125},{"rid":"R-023","doc_id":null,"kind":"api","summary":"Сохранение накопленных расходов при смене порога","quote":"3. Изменение порога сохраняет накопленные расходы.","line_start":126,"line_end":126},{"rid":"R-024","doc_id":null,"kind":"api","summary":"Схема вызова метода API","quote":"Приложение → AlertsController → хранилище настроек → AlertsController → приложение.","line_start":130,"line_end":130},{"rid":"R-025","doc_id":null,"kind":"api","summary":"Параметр cardId запроса API","quote":"cardId string 1–64 Да Карта клиента Идентификатор карты card_id","line_start":142,"line_end":142},{"rid":"R-026","doc_id":null,"kind":"api","summary":"Параметр amount запроса API","quote":"amount integer 32 bit Да 1 000–1 000 000 Порог в тенге limit_kzt","line_start":143,"line_end":143},{"rid":"R-027","doc_id":null,"kind":"api","summary":"Параметр enabled запроса API","quote":"enabled integer 1 знак Да 0 или 1 Признак включения enabled","line_start":144,"line_end":144},{"rid":"R-028","doc_id":null,"kind":"api","summary":"Формат Content-Type заголовка запроса","quote":"Content-Type: application/json .","line_start":147,"line_end":147},{"rid":"R-029","doc_id":null,"kind":"api","summary":"Правило использования тела запроса","quote":"Тело не используется.","line_start":148,"line_end":148},{"rid":"R-030","doc_id":null,"kind":"api","summary":"Определение успешности кода ответа API","quote":"Если результат 200 или 201 — успешный. Если результат 400, 401 и далее — неуспешный.","line_start":151,"line_end":151},{"rid":"R-031","doc_id":null,"kind":"api","summary":"Параметр result в ответе API","quote":"result string OK / ERROR Исход сохранения —","line_start":155,"line_end":155},{"rid":"R-032","doc_id":null,"kind":"api","summary":"Параметр amount в ответе API","quote":"amount string При успехе Порог в тенге limit_kzt","line_start":156,"line_end":156},{"rid":"R-033","doc_id":null,"kind":"api","summary":"Параметр enabled в ответе API","quote":"enabled string «0» или «1» Признак включения enabled","line_start":157,"line_end":157},{"rid":"R-034","doc_id":null,"kind":"api","summary":"Параметр message в ответе API","quote":"message string При ошибке Описание ошибки —","line_start":158,"line_end":158},{"rid":"R-035","doc_id":null,"kind":"api","summary":"Статус ответа 200 OK","quote":"200. Ответ в случае успешного выполнения метода.","line_start":162,"line_end":162},{"rid":"R-036","doc_id":null,"kind":"api","summary":"Статус ответа 400 Bad request","quote":"400. Ответ в случае, если параметры запроса заполнены неверно.","line_start":163,"line_end":163},{"rid":"R-037","doc_id":null,"kind":"api","summary":"Статус ответа 401 Unauthorized","quote":"401. Ответ в случае, если запрос выполнен без необходимой авторизации.","line_start":174,"line_end":174},{"rid":"R-038","doc_id":null,"kind":"api","summary":"Статус ответа 403 Forbidden","quote":"403. Ответ в случае, если на указанный ресурс доступ запрещен.","line_start":175,"line_end":175},{"rid":"R-039","doc_id":null,"kind":"api","summary":"Статус ответа 500 Internal server error","quote":"500. Ответ в случае, если произошла внутренняя ошибка сервера.","line_start":176,"line_end":176},{"rid":"R-040","doc_id":null,"kind":"api","summary":"Правило возврата статуса 404 для чужой карты","quote":"Для чужой карты возвращается 404, как и для отсутствующей карты.","line_start":189,"line_end":189}],"findings":[{"fid":"D-001","scope":"req","criterion":"AMBIGUITY","severity":"minor","quote":"Дать клиенту возможность узнать о достижении личного бюджета в момент покупки.","explanation":"Формулировка «в момент покупки» является неточной и неизмеримой, а термин «личный бюджет» отсутствует в предметной области документа (в функциональных требованиях используется «месячный порог расходов»).","suggestion":"Использовать согласованную терминологию и измеримые критерии: «Информировать клиента push-уведомлением о достижении заданного месячного порога расходов по карте в течение установленного времени после совершения операции».","req_id":"R-001","req_ids":[],"related_quote":null,"lines":[23,23],"related_lines":null,"source":"llm","verification":"downgraded","verification_note":"самопроверка понизила серьёзность с «существенно»: Секция «Цели» описывает высокоуровневое бизнес-намерение. Неточность формулировки «в момент покупки» и использование термина «личный бюджет» вместо «месячный порог расходов» не блокируют разработку и тестирование, поэтому критичность major завышена.","policy_note":"","where":"R-001","page":null},{"fid":"D-002","scope":"req","criterion":"INCOMPLETE","severity":"major","quote":"Карты → Расходы → Уведомления. На экране видны переключатель, поле «Порог, ₸», сумма за месяц и кнопка «Сохранить». При ошибке ввода сообщение появляется под полем.","explanation":"Не указаны текст сообщения об ошибке и критерии валидации (при каких конкретно ошибках ввода под полем должно отображаться сообщение).","suggestion":"Добавить текст ошибки (например, «Введите целое число от 1 000 до 1 000 000 ₸») и условия её отображения при валидации введенного значения.","req_id":"R-003","req_ids":[],"related_quote":null,"lines":[29,29],"related_lines":null,"source":"llm","verification":"confirmed","verification_note":"","policy_note":"","where":"R-003","page":null},{"fid":"D-003","scope":"req","criterion":"NON_ATOMIC","severity":"minor","quote":"Карты → Расходы → Уведомления. На экране видны переключатель, поле «Порог, ₸», сумма за месяц и кнопка «Сохранить». При ошибке ввода сообщение появляется под полем.","explanation":"Требование объединяет навигационный путь, состав UI-элементов экрана и поведение формы при ошибке валидации.","suggestion":"Разбить требование на отдельные пункты: навигация, отображаемые элементы интерфейса и обработка ошибок ввода.","req_id":"R-003","req_ids":[],"related_quote":null,"lines":[29,29],"related_lines":null,"source":"llm","verification":"","verification_note":"","policy_note":"","where":"R-003","page":null},{"fid":"D-004","scope":"req","criterion":"INCOMPLETE","severity":"major","quote":"Проведение покупки → пересчёт расходов → проверка порога → при достижении отправка push → завершение.","explanation":"Описание процесса содержит только позитивный сценарий достижения порога. Не описана ветка процесса, когда порог расходов не достигнут или когда уведомления отключены.","suggestion":"Добавить в схему/описание процесса разветвление: если порог не достигнут или тумблер уведомлений выключен, процесс завершается без вызова сервиса push.","req_id":"R-004","req_ids":[],"related_quote":null,"lines":[34,34],"related_lines":null,"source":"llm","verification":"confirmed","verification_note":"","policy_note":"","where":"R-004","page":null},{"fid":"D-005","scope":"req","criterion":"NON_ATOMIC","severity":"minor","quote":"Ф-1. Держатель активной карты KZT задаёт целый порог от 1 000 до 1 000 000 ₸ включительно. По умолчанию уведомление выключено.","explanation":"Требование объединяет бизнес-правило ввода диапазона порога и правило для значения по умолчанию статуса уведомления.","suggestion":"Разделить пункт Ф-1 на два атомарных требования: Ф-1.1 (диапазон и тип значения порога) и Ф-1.2 (состояние тумблера уведомления по умолчанию).","req_id":"R-005","req_ids":[],"related_quote":null,"lines":[37,37],"related_lines":null,"source":"llm","verification":"","verification_note":"","policy_note":"","where":"R-005 (Ф-1)","page":null},{"fid":"D-006","scope":"req","criterion":"INCOMPLETE","severity":"major","quote":"Ф-3. Когда расходы переходят от суммы ниже порога к сумме, равной порогу или выше, клиент получает push. На карту приходится максимум один такой push за календарный месяц.","explanation":"Не указано условие проверки признака активности уведомления (enabled). Если пользователь выключил уведомления, push отправляться не должен.","suggestion":"Уточнить формулировку: «Если уведомление включено (enabled = 1) и расходы переходят...».","req_id":"R-007","req_ids":[],"related_quote":null,"lines":[39,39],"related_lines":null,"source":"llm","verification":"confirmed","verification_note":"","policy_note":"","where":"R-007 (Ф-3)","page":null},{"fid":"D-007","scope":"req","criterion":"INCOMPLETE","severity":"major","quote":"Ф-4. При изменении порога накопленная сумма сохраняется. Если она ниже нового порога, следующее достижение вызывает push независимо от истории предыдущей настройки.","explanation":"Не описано поведение системы, если накопленная сумма расходов на момент изменения порога уже равна новому порогу или превышает его (накопленная сумма >= новый порог).","suggestion":"Добавить условие: указать, отправляется ли push немедленно при сохранении нового порога, при следующей покупке или не отправляется вообще.","req_id":"R-008","req_ids":[],"related_quote":null,"lines":[40,40],"related_lines":null,"source":"llm","verification":"confirmed","verification_note":"","policy_note":"","where":"R-008 (Ф-4)","page":null},{"fid":"D-008","scope":"req","criterion":"AMBIGUITY","severity":"major","quote":"Сервис расходов → push: передать последние четыре цифры карты и сумму при достижении порога.","explanation":"Неконкретизировано понятие «сумму»: неясно, передаётся ли сумма текущей покупки, суммарный расход за месяц или величина установленного порога.","suggestion":"Заменить «сумму» на конкретное наименование, например «сумму накопленных расходов за месяц» или «сумму порога».","req_id":"R-009","req_ids":[],"related_quote":null,"lines":[43,43],"related_lines":null,"source":"llm","verification":"confirmed","verification_note":"","policy_note":"","where":"R-009","page":null},{"fid":"D-009","scope":"req","criterion":"NON_ATOMIC","severity":"minor","quote":"Процессинг → сервис расходов: проведена покупка. Сервис расходов → настройки: получить порог карты. Сервис расходов → push: передать последние четыре цифры карты и сумму при достижении порога.","explanation":"В одном требовании (шаге диаграммы) объединены три независимых интеграционных взаимодействия между разными сервисами.","suggestion":"Разбить описание взаимодействия на отдельные элементарные шаги или требования.","req_id":"R-009","req_ids":[],"related_quote":null,"lines":[43,43],"related_lines":null,"source":"llm","verification":"","verification_note":"","policy_note":"","where":"R-009","page":null},{"fid":"D-010","scope":"req","criterion":"INCOMPLETE","severity":"major","quote":"Хранить идентификатор карты, месяц, идентификатор операции, сумму покупки в тиынах, признак отправки и порог в тенге.","explanation":"В составе хранимых данных отсутствует признак включения/выключения уведомления (enabled), описанный в Ф-1 и API, а также не заданы типы и форматы данных для атрибутов.","suggestion":"Добавить «признак включения уведомления» в список атрибутов и указать типы и форматы данных для всех полей.","req_id":"R-011","req_ids":[],"related_quote":null,"lines":[49,49],"related_lines":null,"source":"llm","verification":"confirmed","verification_note":"","policy_note":"","where":"R-011","page":null},{"fid":"D-011","scope":"req","criterion":"INCORRECT","severity":"major","quote":"Хранить идентификатор карты, месяц, идентификатор операции, сумму покупки в тиынах, признак отправки и порог в тенге.","explanation":"В одном требовании к данным суммы хранятся в разных единицах (KZT): «тиынах» и «тенге». Сравнение расходов с порогом требует явного правила пересчёта и округления, иначе возможна ошибка в 100 раз.","suggestion":"Хранить все суммы в одной единице (например, в тиынах) или явно задать правило пересчёта и округления.","req_id":"R-011","req_ids":[],"related_quote":null,"lines":[49,49],"related_lines":null,"source":"rule","verification":"","verification_note":"","policy_note":"","where":"R-011","page":null},{"fid":"D-012","scope":"req","criterion":"INCOMPLETE","severity":"major","quote":"Приложение читает и сохраняет настройки через дочерний документ «Уведомление о расходах по карте — REST API».","explanation":"Утверждается, что приложение «читает» настройки, однако в дочернем документе REST API описан только метод сохранения порога, а метод чтения отсутствует.","suggestion":"Дополнить спецификацию REST API описанием метода чтения настроек либо скорректировать формулировку требования.","req_id":"R-012","req_ids":[],"related_quote":null,"lines":[52,52],"related_lines":null,"source":"llm","verification":"confirmed","verification_note":"","policy_note":"","where":"R-012","page":null},{"fid":"D-013","scope":"req","criterion":"NON_ATOMIC","severity":"minor","quote":"Приложение читает и сохраняет настройки через дочерний документ «Уведомление о расходах по карте — REST API». Повторная доставка одного события процессинга сохраняет исходный итог.","explanation":"В одной формулировке объединены два разных требования: интеграция мобильного приложения с REST API и идемпотентность обработки событий процессинга.","suggestion":"Разделять требования к интеграции приложения и правила обработки дубликатов событий процессинга на два отдельных пункта.","req_id":"R-012","req_ids":[],"related_quote":null,"lines":[52,52],"related_lines":null,"source":"llm","verification":"","verification_note":"","policy_note":"","where":"R-012","page":null},{"fid":"D-014","scope":"req","criterion":"CONTRADICTION","severity":"critical","quote":"Покупка 31 января в 23:58 на 4 000 ₸","explanation":"Ожидаемый результат «Февральский счётчик вырос на 4 000 ₸» противоречит правилу Ф-2, согласно которому «Месяц определяется по дате совершения покупки в Алматы». Так как покупка совершена 31 января в 23:58, операция относится к январю.","suggestion":"Изменить ожидаемый результат на «Январский счётчик вырос на 4 000 ₸» либо скорректировать дату совершения покупки на 1 февраля.","req_id":"R-014","req_ids":[],"related_quote":null,"lines":[64,64],"related_lines":null,"source":"llm","verification":"confirmed","verification_note":"","policy_note":"","where":"R-014","page":null},{"fid":"D-015","scope":"req","criterion":"INCORRECT","severity":"major","quote":"4. Заменить настройку и вернуть результат сохранения.","explanation":"Операция изменения состояния сервера (сохранение/замена настройки) выполняется в рамках HTTP-метода GET (согласно общим параметрам метода), что нарушает стандарты HTTP/REST (метод GET должен быть безопасным и не изменять состояние ресурсов).","suggestion":"Изменить HTTP-метод выполнения запроса с GET на POST или PUT.","req_id":"R-019","req_ids":[],"related_quote":null,"lines":[120,120],"related_lines":null,"source":"llm","verification":"confirmed","verification_note":"","policy_note":"","where":"R-019","page":null},{"fid":"D-016","scope":"req","criterion":"AMBIGUITY","severity":"major","quote":"5. При отклонении суммы вернуть прежнее состояние и результат ERROR.","explanation":"Не конкретизированы критерии «отклонения суммы» (выход за допустимый диапазон, нечисловой формат данных и т.д.) и не указан HTTP-код статуса ответа, с которым возвращается результат ERROR.","suggestion":"Уточнить условия отклонения суммы и явным образом указать HTTP-код ответа (например, 400 Bad Request).","req_id":"R-020","req_ids":[],"related_quote":null,"lines":[121,121],"related_lines":null,"source":"llm","verification":"confirmed","verification_note":"","policy_note":"","where":"R-020","page":null},{"fid":"D-017","scope":"req","criterion":"INCOMPLETE","severity":"minor","quote":"Приложение → AlertsController → хранилище настроек → AlertsController → приложение.","explanation":"Схема взаимодействия не содержит сведений о передаваемых данных, протоколах, методах и ответах на каждом шаге.","suggestion":"Расширить описание схемы, указав протокол, используемый HTTP-метод, передаваемые параметры и возвращаемый ответ.","req_id":"R-024","req_ids":[],"related_quote":null,"lines":[130,130],"related_lines":null,"source":"llm","verification":"","verification_note":"","policy_note":"","where":"R-024","page":null},{"fid":"D-018","scope":"req","criterion":"INCORRECT","severity":"minor","quote":"Content-Type: application/json .","explanation":"Заголовок Content-Type: application/json указан для HTTP GET-запроса, у которого согласно следующей строке отсутствует тело (Request body).","suggestion":"Удалить спецификацию Content-Type для GET-запроса без тела.","req_id":"R-028","req_ids":[],"related_quote":null,"lines":[147,147],"related_lines":null,"source":"llm","verification":"","verification_note":"","policy_note":"","where":"R-028","page":null},{"fid":"D-019","scope":"req","criterion":"CONTRADICTION","severity":"critical","quote":"Если результат 200 или 201 — успешный. Если результат 400, 401 и далее — неуспешный.","explanation":"Классификация статуса 200 как всегда «успешный» противоречит описанию схемы ответа HTTP 200, где при отклонении суммы возвращается бизнес-ошибка {\"result\":\"ERROR\",\"message\":\"...\"}. Кроме того, статус 201 не используется в описании этого GET-метода.","suggestion":"Исключить упоминание статуса 201 для GET-метода и возвращать HTTP 400 Bad Request вместо HTTP 200 при ошибке валидации данных (result: ERROR).","req_id":"R-030","req_ids":[],"related_quote":null,"lines":[151,151],"related_lines":null,"source":"llm","verification":"confirmed","verification_note":"","policy_note":"поднята до «критично» - два места документа несовместимы, оба выполнить нельзя (ТЗ, п. 6: противоречивые формулировки - критичный дефект)","where":"R-030","page":null},{"fid":"D-020","scope":"req","criterion":"INCOMPLETE","severity":"major","quote":"result string OK / ERROR Исход сохранения —","explanation":"В описании поля result указана логика «OK / ERROR», но не определены условия присутствия этого поля в ответе (возвращается ли оно во всех ответах или только при статус-коде 200). В примерах ошибок 400/401/403/500 данное поле отсутствует.","suggestion":"Указать обязательность поля result для разных статус-кодов ответа (например, добавить указание «Да» для 200 OK).","req_id":"R-031","req_ids":[],"related_quote":null,"lines":[155,155],"related_lines":null,"source":"llm","verification":"confirmed","verification_note":"","policy_note":"","where":"R-031","page":null},{"fid":"D-021","scope":"req","criterion":"INCORRECT","severity":"major","quote":"amount string При успехе Порог в тенге limit_kzt","explanation":"Для суммового параметра amount в ответе указан тип string (строка), хотя в параметрах запроса данный параметр имеет тип integer. Использование строки вместо числового типа для количества денег в JSON необоснованно усложняет обработку и расходится с типом в запросе.","suggestion":"Изменить тип формата поля amount в ответе со string на integer для обеспечения согласованности типов данных между запросом и ответом.","req_id":"R-032","req_ids":[],"related_quote":null,"lines":[156,156],"related_lines":null,"source":"llm","verification":"confirmed","verification_note":"","policy_note":"","where":"R-032","page":null},{"fid":"D-022","scope":"req","criterion":"INCORRECT","severity":"major","quote":"enabled string «0» или «1» Признак включения enabled","explanation":"Флаг включения в ответе определен как тип string со строковыми значениями «0» или «1», в то время как в запросе используется тип integer. Для передаваемых в JSON логических флагов общепринято применять тип boolean (true/false) или целочисленный integer (0/1).","suggestion":"Привести тип поля enabled к boolean (true/false) или integer (0/1) и согласовать его с параметром запроса.","req_id":"R-033","req_ids":[],"related_quote":null,"lines":[157,157],"related_lines":null,"source":"llm","verification":"confirmed","verification_note":"","policy_note":"","where":"R-033","page":null},{"fid":"D-023","scope":"req","criterion":"CONTRADICTION","severity":"critical","quote":"200. Ответ в случае успешного выполнения метода.","explanation":"Формулировка определяет код 200 как ответ при успешном выполнении, однако ниже в примере ответа для HTTP 200 указан вариант бизнес-ошибки: {\"result\":\"ERROR\",\"message\":\"Проверьте сумму\"}. Возврат ошибки с кодом HTTP 200 противоречит стандартам REST API и описанию успешного ответа.","suggestion":"Исключить возврат результата ERROR из HTTP status 200. Ошибки валидации данных следует возвращать с соответствующим HTTP-кодом ошибки (например, 400 Bad Request).","req_id":"R-035","req_ids":[],"related_quote":null,"lines":[162,162],"related_lines":null,"source":"llm","verification":"confirmed","verification_note":"","policy_note":"","where":"R-035","page":null},{"fid":"D-024","scope":"req","criterion":"AMBIGUITY","severity":"major","quote":"400. Ответ в случае, если параметры запроса заполнены неверно.","explanation":"Возникает неоднозначность при ошибках валидации: согласно данному описанию при неверных параметрах возвращается 400, но в подразделе ответа 200 и в логике работы (п. 5) при отклонении суммы предусмотрен возврат 200 с result: ERROR. Неясно, в каких случаях неверного ввода возвращается 400, а в каких 200.","suggestion":"Явно зафиксировать, что все ошибки неверно заполненных/непрошедших валидацию параметров возвращают HTTP 400 Bad Request.","req_id":"R-036","req_ids":[],"related_quote":null,"lines":[163,163],"related_lines":null,"source":"llm","verification":"confirmed","verification_note":"","policy_note":"","where":"R-036","page":null},{"fid":"D-025","scope":"req","criterion":"INCOMPLETE","severity":"major","quote":"403. Ответ в случае, если на указанный ресурс доступ запрещен.","explanation":"Не описаны условия и бизнес-сценарии, при которых возвращается HTTP-статус 403. Для попытки обращения к чужой карте в спецификации явно предписан возврат статуса 404, из-за чего статус 403 остаётся нереализуемым и неподтверждаемым при тестировании.","suggestion":"Уточнить и явно описать условия, при которых сервис должен возвращать статус 403 Forbidden, либо исключить данный код ответа из описания API.","req_id":"R-038","req_ids":[],"related_quote":null,"lines":[175,175],"related_lines":null,"source":"llm","verification":"confirmed","verification_note":"","policy_note":"","where":"R-038","page":null},{"fid":"D-026","scope":"set","criterion":"CONTRADICTION","severity":"critical","quote":"Месяц определяется по дате совершения покупки в Алматы.","explanation":"Правило Ф-2 устанавливает, что месяц определяется по дате совершения покупки (31 января). В примере же таблицы приемки указано, что при покупке 31 января в 23:58 и её проведении 1 февраля в 00:03 растет февральский счетчик. Это противоречит правилу Ф-2.","suggestion":"Уточнить формулировку Ф-2: учитывается дата совершения транзакции клиентом или дата клиринга/обработки операции процессором. Привести пример в таблице критериев приемки в соответствие с правилом.","req_id":null,"req_ids":["R-006","R-014"],"related_quote":"Покупка 31 января в 23:58 на 4 000 ₸ | Провести 1 февраля в 00:03 по Алматы | Февральский счётчик вырос на 4 000 ₸","lines":[38,38],"related_lines":[64,64],"source":"llm","verification":"confirmed","verification_note":"","policy_note":"","where":"R-006 (Ф-2), R-014","page":null},{"fid":"D-027","scope":"set","criterion":"GAP","severity":"critical","quote":"Приложение читает и сохраняет настройки через дочерний документ «Уведомление о расходах по карте — REST API».","explanation":"В основной части A заявлено, что через REST API выполняется как сохранение, так и чтение настроек. Однако дочерний документ Part B содержит описание только одного метода — сохранения порога (/alerts/saveLimit). Спецификация метода чтения отсутствуют.","suggestion":"Добавить в дочерний документ REST API спецификацию эндпоинта для чтения текущих настроек порога (например, GET /alerts/getLimit).","req_id":null,"req_ids":["R-012","R-016"],"related_quote":"**Description** | Сохранение порога. Функциональные требования: чтение порога","lines":[52,52],"related_lines":[103,103],"source":"llm","verification":"confirmed","verification_note":"","policy_note":"","where":"R-012, R-016","page":null},{"fid":"D-028","scope":"set","criterion":"INCORRECT","severity":"critical","quote":"**REST type** | GET","explanation":"Использование HTTP-метода GET для изменения состояния системы (сохранения/замены настроек порога) нарушает спецификацию HTTP (RFC 7231), согласно которой метод GET должен быть безопасным и использоваться только для чтения данных.","suggestion":"Изменить HTTP-метод эндпоинта сохранения настроек с GET на POST, PUT или PATCH.","req_id":null,"req_ids":["R-012","R-019"],"related_quote":"4. Заменить настройку и вернуть результат сохранения.","lines":[104,104],"related_lines":[120,120],"source":"llm","verification":"confirmed","verification_note":"","policy_note":"","where":"R-012, R-019","page":null},{"fid":"D-029","scope":"set","criterion":"CONTRADICTION","severity":"critical","quote":"* **Content-Type:** `application/json` .","explanation":"Специфицирован HTTP-заголовок Content-Type: application/json, но при этом явно указано, что тело запроса не используется (параметры передаются в URL Query).","suggestion":"Удалить заголовок Content-Type для запросов без тела или перенести передачу параметров из Query в тело запроса формата JSON.","req_id":null,"req_ids":["R-028","R-029"],"related_quote":"* Тело не используется.","lines":[147,147],"related_lines":[148,148],"source":"llm","verification":"","verification_note":"","policy_note":"поднята до «критично» - два места документа несовместимы, оба выполнить нельзя (ТЗ, п. 6: противоречивые формулировки - критичный дефект)","where":"R-028, R-029","page":null},{"fid":"D-030","scope":"set","criterion":"CONTRADICTION","severity":"critical","quote":"{\"result\":\"ERROR\",\"message\":\"Проверьте сумму\"}","explanation":"В блоке успешного ответа (200 Successful) приводится пример тела с result: ERROR. В то же время спецификация утверждает, что при неверных параметрах возвращается 400 Bad Request.","suggestion":"Определить единый подход к обработке ошибок: возвращать статус 400 Bad Request с описанием ошибки в теле вместо 200 OK с result: ERROR.","req_id":null,"req_ids":["R-020","R-035","R-036"],"related_quote":"**400.** Ответ в случае, если параметры запроса заполнены неверно.","lines":[171,171],"related_lines":[163,163],"source":"llm","verification":"confirmed","verification_note":"","policy_note":"поднята до «критично» - два места документа несовместимы, оба выполнить нельзя (ТЗ, п. 6: противоречивые формулировки - критичный дефект)","where":"R-020, R-035, R-036","page":null},{"fid":"D-031","scope":"set","criterion":"CONTRADICTION","severity":"critical","quote":"#### 403. Unsuccessful — Forbidden","explanation":"Заголовок подраздела указывает на HTTP-статус 403 Forbidden, однако текст и JSON-пример под ним прямо описывают возврат ответа со статусом 404 (\"Карта не найдена\").","suggestion":"Изменить заголовок секции на 404 (Not Found) либо явно описать случаи, когда возвращается код 403, а когда — 404.","req_id":null,"req_ids":["R-038","R-040"],"related_quote":"Для чужой карты возвращается 404, как и для отсутствующей карты.","lines":[188,188],"related_lines":[189,189],"source":"llm","verification":"","verification_note":"","policy_note":"поднята до «критично» - два места документа несовместимы, оба выполнить нельзя (ТЗ, п. 6: противоречивые формулировки - критичный дефект)","where":"R-038, R-040","page":null},{"fid":"D-032","scope":"set","criterion":"INCOMPLETE","severity":"major","quote":"Да / Нет","explanation":"В документе 28 незаполненных ячеек вида «Да / Нет»: чек-лист ревью приведён «как в шаблоне», решения не зафиксированы.","suggestion":"Проставить отметки в чек-листе (Да / Нет / Не требуется) и заполнить примечания.","req_id":null,"req_ids":[],"related_quote":null,"lines":[72,72],"related_lines":null,"source":"rule","verification":"","verification_note":"","policy_note":"","where":"строка 72","page":null},{"fid":"D-033","scope":"set","criterion":"INCOMPLETE","severity":"major","quote":"Подразделение ФИО ответственного Подпись","explanation":"Таблица «Подразделение / ФИО ответственного / Подпись» не заполнена (строка 91 пустая).","suggestion":"Заполнить таблицу или указать, почему она не требуется.","req_id":null,"req_ids":[],"related_quote":null,"lines":[89,91],"related_lines":null,"source":"rule","verification":"","verification_note":"","policy_note":"","where":"строки 89-91","page":null},{"fid":"D-034","scope":"set","criterion":"INCOMPLETE","severity":"major","quote":"Если результат 200 или 201 — успешный. Если результат 400, 401 и далее — неуспешный.","explanation":"Код 201 используется в тексте (строка 151), но не описан среди статусов ответа (описаны: 200, 400, 401, 403, 404, 500).","suggestion":"Добавить код 201 в раздел статусов с условием и телом ответа или убрать упоминание.","req_id":null,"req_ids":[],"related_quote":null,"lines":[151,151],"related_lines":null,"source":"rule","verification":"","verification_note":"","policy_note":"","where":"строка 151","page":null},{"fid":"D-035","scope":"set","criterion":"CONTRADICTION","severity":"major","quote":"Для чужой карты возвращается 404, как и для отсутствующей карты.","explanation":"Раздел статуса 403 (строка 188) говорит, что возвращается 404: описание статуса противоречит самому коду.","suggestion":"Оставить один код для этого случая и привести раздел статусов в соответствие.","req_id":null,"req_ids":[],"related_quote":"403. Unsuccessful — Forbidden","lines":[189,189],"related_lines":[188,188],"source":"rule","verification":"","verification_note":"","policy_note":"","where":"строка 189","page":null},{"fid":"D-036","scope":"set","criterion":"INCOMPLETE","severity":"minor","quote":"заполняются тестировщиками","explanation":"Раздел «Требования к тестированию» не содержит содержательных требований, стратегии или критериев тестирования, оставаясь неотредактированной заглушкой.","suggestion":"Заполнить раздел конкретными требованиями к тестированию (типы проверок, необходимые тестовые окружения и данные) или удалить незаполненный блок.","req_id":null,"req_ids":[],"related_quote":null,"lines":[57,57],"related_lines":null,"source":"llm","verification":"downgraded","verification_note":"самопроверка понизила серьёзность с «существенно»: Незаполненный раздел требований к тестированию является дефектом полноты спецификации, однако присутствие в документе отдельной таблицы «Критерии приемки» снижает риски для разработки и тестирования, поэтому критичность завышена.","policy_note":"","where":"строка 57","page":null},{"fid":"D-037","scope":"set","criterion":"INCOMPLETE","severity":"minor","quote":"Документ (версия/дата) в источнике не заполнен. Пункты чек-листа приведены как в шаблоне, отметки не проставлены.","explanation":"Чек-лист ревью требований, версии документа и блок согласования не заполнены, что нарушает требования к полноте и трассируемости спецификации.","suggestion":"Указать номер версии и дату документа, проставить отметки в чек-листе ревью и заполнить таблицу согласующих лиц.","req_id":null,"req_ids":[],"related_quote":null,"lines":[68,68],"related_lines":null,"source":"llm","verification":"downgraded","verification_note":"самопроверка понизила серьёзность с «существенно»: Отсутствие метаданных (версия/дата), пустой блок согласования и незаполненный чек-лист ревью являются дефектами административного оформления спецификации и не блокируют понимание логики работы системы.","policy_note":"","where":"строка 68","page":null},{"fid":"D-038","scope":"set","criterion":"INCOMPLETE","severity":"minor","quote":"Prod: —","explanation":"Поле «Prod» не заполнено (стоит прочерк).","suggestion":"Указать значение или явно написать «не применяется» с причиной.","req_id":null,"req_ids":[],"related_quote":null,"lines":[108,108],"related_lines":null,"source":"rule","verification":"","verification_note":"","policy_note":"","where":"строка 108","page":null},{"fid":"D-039","scope":"set","criterion":"INCOMPLETE","severity":"minor","quote":"Swagger","explanation":"Поле «Swagger» не заполнено (стоит прочерк).","suggestion":"Указать значение или явно написать «не применяется» с причиной.","req_id":null,"req_ids":[],"related_quote":null,"lines":[110,110],"related_lines":null,"source":"rule","verification":"","verification_note":"","policy_note":"","where":"строка 110","page":null}]}</script>
+<script>
+(() => {
+"use strict";
+
+// ============================================================ i18n
+const T = {
+  ru: {
+    tagline: "проверка требований до разработки",
+    demoMode: "Демо: записанный прогон",
+    keyMissing: "Ключ модели не задан",
+    connecting: "Подключение…",
+    lang: "EN",
+    langTitle: "Switch to English",
+    toLight: "Светлая тема", toDark: "Тёмная тема",
+    analyst: "Аналитик", exec: "Руководитель",
+    newRun: "Новая проверка",
+    h1: "Проверьте требования до того, как их начнут программировать",
+    lead: "Агент делит документ на отдельные требования, проверяет каждое и весь набор по ISO/IEC/IEEE 29148 и IEEE 830 и показывает, в какой строке ошибка и как её исправить.",
+    tabFile: "Файл", tabPaste: "Вставить текст",
+    dropTitle: "Перетащите документ сюда или выберите файл",
+    dropBtn: "Выбрать файл",
+    pastePh: "Вставьте текст требований: Markdown или обычный текст.",
+    noCache: "Не брать ответы модели из кэша",
+    noCacheHint: "для сдачи: свежий прогон",
+    run: "Проверить документ",
+    remove: "Убрать файл",
+    trust: "Каждое замечание привязано к строке документа. Замечания с цитатой, которой нет в тексте, агент отбрасывает.",
+    recent: "Предыдущие проверки",
+    recentEmpty: "Здесь появятся ваши проверки.",
+    demoCardTitle: "Записанный прогон",
+    demoCardText: "Документ организаторов «Уведомление о расходах по карте»: {req} требований, {f} замечаний.",
+    openDemo: "Открыть демо",
+    replayDemo: "Показать демо с анимацией проверки",
+    demoBanner: "Сервер агента недоступен, поэтому показан записанный прогон. Чтобы проверить свой документ, запустите сервер: python manage.py runserver.",
+    errFormat: "Формат {ext} не поддерживается. Подойдут: {list}.",
+    errSize: "Файл больше {mb} МБ.",
+    errEmpty: "Выберите файл или вставьте текст требований.",
+    errKey: "На сервере не задан GEMINI_API_KEY. Добавьте ключ в .env и перезапустите сервер.",
+    errThrottle: "Слишком много проверок подряд. Подождите и попробуйте снова.",
+    errNet: "Сервер не ответил. Проверьте, что он запущен, и повторите.",
+    scanning: "Идёт проверка", queued: "В очереди",
+    scanNote: "На бесплатном тарифе модели проверка занимает несколько минут. Страницу можно не закрывать: прогон продолжится на сервере.",
+    log: "Журнал прогона",
+    stages: { load: "Чтение документа", segment: "Нарезка на требования", review: "Проверка каждого требования", set: "Проверка набора целиком", verify: "Самопроверка замечаний", rules: "Детерминированные правила", report: "Сборка отчёта" },
+    failed: "Проверка не завершилась",
+    retry: "Начать заново",
+    // results
+    lines: "строк", generated: "Прогон", model: "Модель", agent: "Версия агента", duration: "Длительность",
+    canStart: "Можно ли начинать разработку и тестирование",
+    verdictWord: { no: "Нет", conditional: "С оговорками", yes: "Да" },
+    readiness: "Индекс готовности",
+    readinessHow: "Как считается",
+    readinessFormula: "Визуальная оценка интерфейса, не часть стандарта. 100 × K / (K + W), где K = 2 × число требований, W = 10 × критичные + 3 × существенные + 1 × незначительные. При вердикте «нет» индекс не выше 59, при «с оговорками» — не выше 84. Решение принимает вердикт агента.",
+    sev: { critical: "Критично", major: "Существенно", minor: "Незначительно" },
+    sevShort: { critical: "критично", major: "существенно", minor: "незначительно" },
+    reqTotal: "требований", reqWith: "с нарушениями",
+    trustQuotes: "Цитаты сверены с документом", dropped: "отброшено",
+    trustVerify: "Самопроверка", checked: "проверено", confirmed: "подтверждено", downgraded: "понижено", rejected: "отклонено",
+    trustModel: "Обращений к модели", cache: "из кэша",
+    tabs: { findings: "Замечания", reqs: "Требования", set: "Свойства набора", graph: "Связи", report: "Отчёт" },
+    search: "Поиск по тексту, ID, строке",
+    scope: { all: "Все", req: "По требованиям", set: "По набору" },
+    xray: "Карта документа",
+    xrayHint: "Каждая полоса — строка документа. Цвет — серьёзность замечания. Нажмите, чтобы открыть.",
+    nothing: "Под эти фильтры замечаний нет.",
+    clear: "Сбросить фильтры",
+    inDoc: "Сейчас в документе", fix: "Рекомендация", related: "Конфликтует с местом",
+    line: "строка", linesShort: "строки",
+    copy: "Скопировать рекомендацию", copied: "Скопировано",
+    toReq: "Открыть требование",
+    src: { llm: "найдено моделью", rule: "найдено правилом" },
+    ver: { confirmed: "подтверждено самопроверкой", downgraded: "серьёзность понижена самопроверкой", "": "без самопроверки" },
+    prev: "Предыдущее", next: "Следующее",
+    colRid: "ID в отчёте", colDid: "ID в документе", colKind: "Тип", colSum: "Формулировка", colLoc: "Место", colF: "Замечания",
+    clean: "без нарушений",
+    setIntro: "Свойства набора требований по ISO/IEC/IEEE 29148:2018, п. 5.2.6, и IEEE 830-1998, п. 4.3.",
+    graphIntro: "Требования документа по кругу в порядке следования. Линия — замечание, которое связывает несколько требований: противоречие, пропуск, несогласованность.",
+    graphEmpty: "Замечаний, связывающих несколько требований, нет.",
+    links: "Связи",
+    reportIntro: "Отчёт в Markdown, который агент записал по итогам прогона.",
+    download: "Скачать .md", copyReport: "Скопировать отчёт", json: "Скачать результат JSON",
+    reportDemo: "В демо-режиме исходного Markdown нет. Скачайте структурированный результат в JSON или запустите живой прогон.",
+    priority: "Что исправить в первую очередь",
+    print: "Печать или PDF",
+    execNote: "Сводка для руководителя: решение, риск и первые исправления.",
+    done: "Проверка завершена: {n} замечаний, критичных {c}.",
+    warnings: "Предупреждения прогона",
+    keys: "j и k — следующее и предыдущее, / — поиск, e — режим руководителя, t — тема",
+    status: { queued: "в очереди", running: "идёт", done: "готово", failed: "ошибка" },
+  },
+  en: {
+    tagline: "requirements review before development",
+    demoMode: "Demo: recorded run",
+    keyMissing: "Model key not set",
+    connecting: "Connecting…",
+    lang: "RU",
+    langTitle: "Переключить на русский",
+    toLight: "Light theme", toDark: "Dark theme",
+    analyst: "Analyst", exec: "Executive",
+    newRun: "New review",
+    h1: "Check requirements before anyone starts building them",
+    lead: "The agent splits the document into individual requirements, checks each one and the whole set against ISO/IEC/IEEE 29148 and IEEE 830, and shows which line is wrong and how to fix it.",
+    tabFile: "File", tabPaste: "Paste text",
+    dropTitle: "Drop a document here or choose a file",
+    dropBtn: "Choose file",
+    pastePh: "Paste the requirements text: Markdown or plain text.",
+    noCache: "Do not use cached model answers",
+    noCacheHint: "for submission: a fresh run",
+    run: "Review document",
+    remove: "Remove file",
+    trust: "Every finding is tied to a line of the document. Findings quoting text that is not in the document are discarded.",
+    recent: "Previous reviews",
+    recentEmpty: "Your reviews will appear here.",
+    demoCardTitle: "Recorded run",
+    demoCardText: "The organisers' document “Card spending notification”: {req} requirements, {f} findings.",
+    openDemo: "Open demo",
+    replayDemo: "Show the demo with the scan animation",
+    demoBanner: "The agent server is not reachable, so a recorded run is shown. To review your own document, start the server: python manage.py runserver.",
+    errFormat: "Format {ext} is not supported. Use: {list}.",
+    errSize: "The file is larger than {mb} MB.",
+    errEmpty: "Choose a file or paste the requirements text.",
+    errKey: "GEMINI_API_KEY is not set on the server. Add the key to .env and restart the server.",
+    errThrottle: "Too many reviews in a row. Wait and try again.",
+    errNet: "The server did not respond. Check that it is running and try again.",
+    scanning: "Review in progress", queued: "Queued",
+    scanNote: "On the free model tier a review takes a few minutes. You can keep this page open; the run continues on the server.",
+    log: "Run log",
+    stages: { load: "Reading the document", segment: "Splitting into requirements", review: "Checking each requirement", set: "Checking the set as a whole", verify: "Self-checking findings", rules: "Deterministic rules", report: "Building the report" },
+    failed: "The review did not finish",
+    retry: "Start over",
+    lines: "lines", generated: "Run", model: "Model", agent: "Agent version", duration: "Duration",
+    canStart: "Can development and testing start",
+    verdictWord: { no: "No", conditional: "With caveats", yes: "Yes" },
+    readiness: "Readiness index",
+    readinessHow: "How it is calculated",
+    readinessFormula: "A visual estimate by this interface, not part of the standard. 100 × K / (K + W), where K = 2 × number of requirements, W = 10 × critical + 3 × major + 1 × minor. With a “no” verdict the index is capped at 59, with “caveats” at 84. The agent's verdict is the decision.",
+    sev: { critical: "Critical", major: "Major", minor: "Minor" },
+    sevShort: { critical: "critical", major: "major", minor: "minor" },
+    reqTotal: "requirements", reqWith: "with defects",
+    trustQuotes: "Quotes matched to the document", dropped: "discarded",
+    trustVerify: "Self-check", checked: "checked", confirmed: "confirmed", downgraded: "downgraded", rejected: "rejected",
+    trustModel: "Model calls", cache: "from cache",
+    tabs: { findings: "Findings", reqs: "Requirements", set: "Set properties", graph: "Links", report: "Report" },
+    search: "Search text, ID, line",
+    scope: { all: "All", req: "Per requirement", set: "Whole set" },
+    xray: "Document map",
+    xrayHint: "Each bar is a line of the document. Colour is the finding's severity. Click to open.",
+    nothing: "No findings match these filters.",
+    clear: "Clear filters",
+    inDoc: "In the document now", fix: "Recommendation", related: "Conflicts with",
+    line: "line", linesShort: "lines",
+    copy: "Copy recommendation", copied: "Copied",
+    toReq: "Open requirement",
+    src: { llm: "found by the model", rule: "found by a rule" },
+    ver: { confirmed: "confirmed by self-check", downgraded: "severity lowered by self-check", "": "not self-checked" },
+    prev: "Previous", next: "Next",
+    colRid: "Report ID", colDid: "Document ID", colKind: "Type", colSum: "Statement", colLoc: "Location", colF: "Findings",
+    clean: "no defects",
+    setIntro: "Properties of the requirement set per ISO/IEC/IEEE 29148:2018 §5.2.6 and IEEE 830-1998 §4.3.",
+    graphIntro: "Requirements arranged in document order. A line is a finding that ties several requirements together: a contradiction, a gap, an inconsistency.",
+    graphEmpty: "No findings link several requirements.",
+    links: "Links",
+    reportIntro: "The Markdown report the agent wrote for this run.",
+    download: "Download .md", copyReport: "Copy report", json: "Download result JSON",
+    reportDemo: "The original Markdown is not available in demo mode. Download the structured result as JSON or run a live review.",
+    priority: "Fix first",
+    print: "Print or PDF",
+    execNote: "Executive summary: decision, risk and the first fixes.",
+    done: "Review finished: {n} findings, {c} critical.",
+    warnings: "Run warnings",
+    keys: "j and k: next and previous; /: search; e: executive mode; t: theme",
+    status: { queued: "queued", running: "running", done: "done", failed: "failed" },
+  },
+};
+
+const CRIT = {
+  AMBIGUITY:     { ru: "Неоднозначность", en: "Ambiguity", std: "29148 §5.2.5 · IEEE 830 §4.3.2" },
+  UNVERIFIABLE:  { ru: "Непроверяемость", en: "Unverifiable", std: "29148 §5.2.5 · IEEE 830 §4.3.6" },
+  INCOMPLETE:    { ru: "Неполнота", en: "Incomplete", std: "29148 §5.2.5–5.2.6 · IEEE 830 §4.3.3" },
+  NON_ATOMIC:    { ru: "Составное требование", en: "Not singular", std: "29148 §5.2.5" },
+  IMPL_BIAS:     { ru: "Лишнее проектное решение", en: "Design in requirement", std: "29148 §5.2.5" },
+  INFEASIBLE:    { ru: "Нереализуемость", en: "Infeasible", std: "29148 §5.2.5–5.2.6" },
+  INCORRECT:     { ru: "Некорректность", en: "Incorrect", std: "29148 §5.2.5 · IEEE 830 §4.3.1" },
+  CONTRADICTION: { ru: "Противоречие", en: "Contradiction", std: "29148 §5.2.6 · IEEE 830 §4.3.4" },
+  GAP:           { ru: "Пропуск", en: "Gap in the set", std: "29148 §5.2.6 · IEEE 830 §4.3.3" },
+  TERMINOLOGY:   { ru: "Несогласованная терминология", en: "Inconsistent terms", std: "29148 §5.2.6" },
+  TRACEABILITY:  { ru: "Нарушена трассируемость", en: "Not traceable", std: "IEEE 830 §4.3.8" },
+  OTHER:         { ru: "Прочее", en: "Other", std: "—" },
+};
+const KIND = {
+  functional: { ru: "функциональное", en: "functional" }, nonfunctional: { ru: "нефункциональное", en: "non-functional" },
+  data: { ru: "данные", en: "data" }, integration: { ru: "интеграция", en: "integration" }, ui: { ru: "UI", en: "UI" },
+  process: { ru: "процесс", en: "process" }, api: { ru: "API", en: "API" }, acceptance: { ru: "приёмка", en: "acceptance" },
+  other: { ru: "прочее", en: "other" },
+};
+const SEV_ORDER = ["critical", "major", "minor"];
+const SEV_HEX = { critical: "var(--color-crit)", major: "var(--color-major)", minor: "var(--color-minor)", ok: "var(--color-ok)" };
+// literal class maps so Tailwind sees full class names
+const SEV_CLS = {
+  critical: { text: "text-crit", bg: "bg-crit", soft: "bg-crit/10", border: "border-crit/30", ring: "ring-crit/40" },
+  major:    { text: "text-major", bg: "bg-major", soft: "bg-major/10", border: "border-major/30", ring: "ring-major/40" },
+  minor:    { text: "text-minor", bg: "bg-minor", soft: "bg-minor/10", border: "border-minor/30", ring: "ring-minor/40" },
+};
+const STAGES = ["load", "segment", "review", "set", "verify", "rules", "report"];
+
+// ============================================================ state
+const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
+const S = {
+  lang: store("rq.lang") === "en" ? "en" : "ru",
+  theme: document.documentElement.dataset.theme === "light" ? "light" : "dark",
+  mode: "live",            // live | demo
+  status: null,            // /api/status/ payload
+  view: "intake",          // intake | scan | results | failed
+  inputTab: "file",
+  file: null, paste: "", noCache: false, formError: "",
+  history: [],
+  run: null,               // run payload while scanning
+  log: [], scanStart: 0, lastMsg: "",
+  result: null, reportMd: "", runId: null,
+  tab: "findings", exec: false,
+  f: { sev: new Set(), scope: "all", q: "", req: null },
+  sel: null,               // selected finding fid
+  openReqs: new Set(),
+  revealed: false,
+};
+const t = (k, vars) => {
+  let v = k.split(".").reduce((o, p) => (o == null ? o : o[p]), T[S.lang]);
+  if (v == null) v = k;
+  if (vars && typeof v === "string") v = v.replace(/\{(\w+)\}/g, (_, n) => (vars[n] ?? ""));
+  return v;
+};
+const crit = (c) => (CRIT[c] || CRIT.OTHER)[S.lang];
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const $ = (sel, root = document) => root.querySelector(sel);
+const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fmtLines = (ln) => !ln ? "" : (ln[0] === ln[1] ? `${t("line")} ${ln[0]}` : `${t("linesShort")} ${ln[0]}–${ln[1]}`);
+const fmtDur = (sec) => { const u = S.lang === "en" ? ["min", "s"] : ["мин", "с"]; const v = Math.round(sec || 0), m = Math.floor(v / 60); return m ? `${m} ${u[0]} ${v % 60} ${u[1]}` : `${v} ${u[1]}`; };
+const clock = (ms) => { const s = Math.max(0, Math.floor(ms / 1000)); return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; };
+const fmtSize = (b) => b > 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`;
+
+// ============================================================ icons (inline, 1.5px strokes)
+const I = {
+  logo: `<svg viewBox="0 0 28 28" class="h-7 w-7" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" style="fill:var(--color-panel);stroke:var(--color-line-strong)"/><g stroke-linecap="round" stroke-width="2"><path d="M7 8h14" style="stroke:var(--color-mute)"/><path d="M7 12h9" style="stroke:var(--color-crit)"/><path d="M7 16h12" style="stroke:var(--color-mute)"/><path d="M7 20h6" style="stroke:var(--color-major)"/></g></svg>`,
+  sun: `<svg viewBox="0 0 24 24" class="theme-icon h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4" stroke-linecap="round"/></svg>`,
+  moon: `<svg viewBox="0 0 24 24" class="theme-icon h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" stroke-linejoin="round"/></svg>`,
+  upload: `<svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" stroke-linecap="round"/></svg>`,
+  doc: `<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" stroke-linejoin="round"/><path d="M14 3v5h5M9 13h6M9 17h4" stroke-linecap="round"/></svg>`,
+  x: `<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke-linecap="round"/></svg>`,
+  check: `<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  spin: `<svg viewBox="0 0 24 24" class="spin h-4 w-4" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" style="stroke:var(--color-line-strong)" stroke-width="2"/><path d="M21 12a9 9 0 0 0-9-9" style="stroke:var(--color-ice)" stroke-width="2" stroke-linecap="round"/></svg>`,
+  copy: `<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>`,
+  search: `<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2" stroke-linecap="round"/></svg>`,
+  up: `<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m6 15 6-6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  down: `<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  print: `<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7" rx="1"/></svg>`,
+  dl: `<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  warn: `<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 4 2.8 19.5h18.4L12 4Z" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.2v.3" stroke-linecap="round"/></svg>`,
+};
+
+// ============================================================ shared UI atoms
+const btn = {
+  primary: "focus-ring inline-flex items-center justify-center gap-2 rounded-lg bg-ice px-4 py-2.5 text-[14px] font-semibold text-carbon transition-[filter,background-color] duration-150 hover:brightness-110 disabled:cursor-not-allowed disabled:bg-line-strong disabled:text-mute",
+  ghost: "focus-ring inline-flex items-center justify-center gap-2 rounded-lg border border-line px-3 py-2 text-[13px] font-medium text-ink transition-colors duration-150 hover:border-line-strong hover:bg-raised",
+  quiet: "focus-ring inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[13px] text-fog transition-colors duration-150 hover:bg-raised hover:text-ink",
+};
+const sevBadge = (sev) => {
+  const c = SEV_CLS[sev] || SEV_CLS.minor;
+  return `<span class="inline-flex items-center gap-1.5 rounded-md border ${c.border} ${c.soft} px-2 py-0.5 text-micro font-semibold ${c.text}"><span class="h-1.5 w-1.5 rounded-full ${c.bg}"></span>${esc(t("sev." + sev))}</span>`;
+};
+const chip = (html, extra = "") => `<span class="inline-flex items-center gap-1.5 rounded-md border border-line bg-panel px-2 py-0.5 text-micro text-fog ${extra}">${html}</span>`;
+
+// ============================================================ API
+async function api(path, opts = {}) {
+  const resp = await fetch("/api" + path, { headers: { Accept: "application/json" }, ...opts });
+  let data = null;
+  const text = await resp.text();
+  try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
+  if (!resp.ok) {
+    const err = new Error(resp.status === 429 ? t("errThrottle") : resp.status === 503 ? (data?.detail || t("errKey")) : (data?.detail || firstError(data) || `HTTP ${resp.status}`));
+    err.status = resp.status; throw err;
+  }
+  if (data === null && text) throw new Error("not json");
+  return data;
+}
+function firstError(d) {
+  if (!d || typeof d !== "object") return "";
+  for (const v of Object.values(d)) { if (Array.isArray(v) && v.length) return String(v[0]); if (typeof v === "string") return v; }
+  return "";
+}
+const demoData = (() => { try { return JSON.parse($("#demo-data").textContent); } catch (e) { return null; } })();
+
+// ============================================================ derived data
+function readiness(r) {
+  const s = r.summary || {}, b = s.by_severity || {};
+  const K = Math.max(1, 2 * (s.requirements || 1));
+  const W = 10 * (b.critical || 0) + 3 * (b.major || 0) + (b.minor || 0);
+  let v = Math.round(100 * K / (K + W));
+  const code = r.verdict?.code;
+  if (code === "no") v = Math.min(v, 59); else if (code === "conditional") v = Math.min(v, 84);
+  return v;
+}
+const scoreTone = (v) => v < 60 ? "critical" : v < 85 ? "major" : "ok";
+function worstSeverity(list) { for (const s of SEV_ORDER) if (list.some((f) => f.severity === s)) return s; return null; }
+function findingsFor(rid) { return (S.result?.findings || []).filter((f) => f.req_id === rid || (f.req_ids || []).includes(rid)); }
+function filtered() {
+  const r = S.result; if (!r) return [];
+  const q = S.f.q.trim().toLowerCase();
+  const list = r.findings.filter((f) => {
+    if (S.f.sev.size && !S.f.sev.has(f.severity)) return false;
+    if (S.f.scope !== "all" && f.scope !== S.f.scope) return false;
+    if (S.f.req && !(f.req_id === S.f.req || (f.req_ids || []).includes(S.f.req))) return false;
+    if (q) {
+      const hay = [f.fid, f.where, f.quote, f.explanation, f.suggestion, f.related_quote, crit(f.criterion), f.lines && String(f.lines[0])].join(" ").toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  return list.sort((a, b) => SEV_ORDER.indexOf(a.severity) - SEV_ORDER.indexOf(b.severity) || ((a.lines?.[0] || 0) - (b.lines?.[0] || 0)));
+}
+function docLines(r) { return Math.max(r.passport?.document_lines || 0, ...r.findings.map((f) => Math.max(f.lines?.[1] || 0, f.related_lines?.[1] || 0)), 1); }
+
+// ============================================================ render: top bar
+function renderTop() {
+  const st = S.status;
+  let pill;
+  if (S.mode === "demo") pill = `<span class="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-3 py-1 text-micro text-fog"><span class="h-1.5 w-1.5 rounded-full bg-major"></span><span class="hidden sm:inline">${esc(t("demoMode"))}</span></span>`;
+  else if (!st) pill = `<span class="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-3 py-1 text-micro text-fog">${I.spin}${esc(t("connecting"))}</span>`;
+  else if (!st.ready) pill = `<span class="inline-flex items-center gap-2 rounded-full border border-major/30 bg-major/10 px-3 py-1 text-micro text-major"><span class="h-1.5 w-1.5 rounded-full bg-major"></span>${esc(t("keyMissing"))}</span>`;
+  else pill = `<span class="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-3 py-1 text-micro text-fog" title="${esc(st.agent_version || "")}"><span class="relative flex h-1.5 w-1.5"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-ok opacity-60"></span><span class="relative h-1.5 w-1.5 rounded-full bg-ok"></span></span><span class="font-mono text-ink">${esc(st.model)}</span></span>`;
+
+  const resultsCtl = S.view === "results" ? `
+    <div class="hidden rounded-lg border border-line bg-panel p-0.5 sm:inline-flex" role="group" aria-label="Mode">
+      <button data-act="exec" data-v="0" class="focus-ring rounded-md px-3 py-1.5 text-[13px] font-medium transition-colors ${!S.exec ? "bg-raised text-ink" : "text-fog hover:text-ink"}" aria-pressed="${!S.exec}">${esc(t("analyst"))}</button>
+      <button data-act="exec" data-v="1" class="focus-ring rounded-md px-3 py-1.5 text-[13px] font-medium transition-colors ${S.exec ? "bg-raised text-ink" : "text-fog hover:text-ink"}" aria-pressed="${S.exec}">${esc(t("exec"))}</button>
+    </div>
+    <button data-act="new" class="${btn.ghost} whitespace-nowrap">${esc(t("newRun"))}</button>` : "";
+
+  $("#topbar").innerHTML = `
+  <div class="mx-auto flex h-14 w-full max-w-[1440px] items-center gap-3 px-4 sm:px-6 lg:px-10">
+    <button data-act="home" class="focus-ring -ml-1 flex items-center gap-2.5 rounded-lg px-1 py-1" aria-label="reqcheck">
+      ${I.logo}
+      <span class="flex items-baseline gap-2"><span class="text-[15px] font-semibold tracking-tight">reqcheck</span><span class="hidden text-micro text-mute md:inline">${esc(t("tagline"))}</span></span>
+    </button>
+    <div class="ml-auto flex items-center gap-2">
+      ${resultsCtl}
+      ${pill}
+      <button data-act="theme" class="${btn.quiet} h-8 w-8 justify-center !px-0" title="${esc(t(S.theme === "dark" ? "toLight" : "toDark"))}" aria-label="${esc(t(S.theme === "dark" ? "toLight" : "toDark"))}">${S.theme === "dark" ? I.sun : I.moon}</button>
+      <button data-act="lang" class="${btn.quiet} font-mono" title="${esc(t("langTitle"))}">${esc(t("lang"))}</button>
+    </div>
+  </div>`;
+}
+
+// ============================================================ render: intake
+function renderIntake() {
+  const st = S.status;
+  const formats = (st?.formats || [".md", ".markdown", ".txt", ".pdf", ".docx"]).join("  ");
+  const blocked = S.mode === "live" && st && !st.ready;
+  const hasInput = S.inputTab === "file" ? !!S.file : S.paste.trim().length > 0;
+  const canRun = S.mode === "live" && st && st.ready && hasInput;
+
+  const fileArea = S.file ? `
+    <div class="flex items-center gap-3 rounded-[10px] border border-line bg-panel px-4 py-3">
+      <span class="text-fog">${I.doc}</span>
+      <div class="min-w-0 flex-1"><p class="truncate font-mono text-[13px] text-ink">${esc(S.file.name)}</p><p class="text-micro text-mute">${esc(fmtSize(S.file.size))}</p></div>
+      <button data-act="clear-file" class="${btn.quiet}" aria-label="${esc(t("remove"))}">${I.x}</button>
+    </div>` : `
+    <label id="drop" for="file-input" class="drop group flex min-h-[188px] cursor-pointer flex-col items-center justify-center gap-3 rounded-[14px] px-6 py-8 text-center transition-colors duration-150 hover:bg-white/[0.015]">
+      <span class="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-panel text-fog transition-colors group-hover:text-ice">${I.upload}</span>
+      <span class="text-[15px] font-medium text-ink">${esc(t("dropTitle"))}</span>
+      <span class="font-mono text-micro text-mute">${esc(formats)}${st?.max_upload_mb ? `  ≤ ${st.max_upload_mb} MB` : ""}</span>
+    </label>`;
+
+  const pasteArea = `<textarea id="paste" rows="8" spellcheck="false" class="focus-ring scroll-thin block min-h-[188px] w-full resize-y rounded-[14px] border border-line bg-panel/70 px-4 py-3 font-mono text-[13px] leading-[1.6] text-ink placeholder:text-mute" placeholder="${esc(t("pastePh"))}">${esc(S.paste)}</textarea>`;
+
+  const right = S.mode === "demo" ? demoCard() : historyCard();
+
+  $("#view").innerHTML = `
+  ${S.mode === "demo" ? `<div class="mb-8 flex items-start gap-3 rounded-[10px] border border-major/25 bg-major/[0.06] px-4 py-3 text-[13px] text-ink"><span class="mt-0.5 text-major">${I.warn}</span><p>${esc(t("demoBanner"))}</p></div>` : ""}
+  <div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
+    <section class="lg:col-span-7">
+      <h1 class="max-w-[17ch] text-[34px] font-semibold leading-[1.08] tracking-[-0.02em] text-ink sm:text-[44px]">${esc(t("h1"))}</h1>
+      <p class="mt-5 max-w-[62ch] text-[15px] leading-[1.6] text-fog">${esc(t("lead"))}</p>
+
+      <form id="intake" class="glass mt-9 rounded-2xl p-4 sm:p-5" novalidate>
+        <div class="mb-4 inline-flex rounded-lg border border-line bg-carbon/60 p-0.5" role="tablist">
+          ${["file", "paste"].map((k) => `<button type="button" role="tab" aria-selected="${S.inputTab === k}" data-act="intab" data-v="${k}" class="focus-ring rounded-md px-3 py-1.5 text-[13px] font-medium transition-colors ${S.inputTab === k ? "bg-raised text-ink" : "text-fog hover:text-ink"}">${esc(t(k === "file" ? "tabFile" : "tabPaste"))}</button>`).join("")}
+        </div>
+        <input id="file-input" type="file" class="sr-only" accept="${esc((st?.formats || [".md", ".markdown", ".txt", ".pdf", ".docx"]).join(","))}">
+        ${S.inputTab === "file" ? fileArea : pasteArea}
+        <div class="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <label class="flex cursor-pointer items-center gap-2.5 text-[13px] text-fog">
+            <input id="no-cache" type="checkbox" ${S.noCache ? "checked" : ""} class="focus-ring h-4 w-4 rounded border-line-strong bg-panel accent-[var(--color-ice)]">
+            <span>${esc(t("noCache"))} <span class="text-mute">— ${esc(t("noCacheHint"))}</span></span>
+          </label>
+          <button type="submit" class="${btn.primary}" ${canRun ? "" : "disabled"}>${esc(t("run"))}</button>
+        </div>
+        ${blocked ? `<p class="mt-3 text-[13px] text-major" role="alert">${esc(t("errKey"))}</p>` : ""}
+        ${S.formError ? `<p class="mt-3 text-[13px] text-crit" role="alert">${esc(S.formError)}</p>` : ""}
+      </form>
+      <p class="mt-5 flex max-w-[62ch] items-start gap-2 text-[13px] text-mute"><span class="mt-0.5 text-ok">${I.check}</span>${esc(t("trust"))}</p>
+    </section>
+    <aside class="lg:col-span-5 lg:pt-3">${right}</aside>
+  </div>`;
+  bindIntake();
+}
+function demoCard() {
+  if (!demoData) return "";
+  const s = demoData.summary;
+  return `<div class="glass rounded-2xl p-5">
+    <h2 class="text-[15px] font-semibold">${esc(t("demoCardTitle"))}</h2>
+    <p class="mt-1.5 text-[13px] text-fog">${esc(t("demoCardText", { req: s.requirements, f: s.findings_total }))}</p>
+    ${miniStrip(demoData)}
+    <div class="mt-5 flex flex-wrap gap-2">
+      <button data-act="demo" data-anim="0" class="${btn.primary}">${esc(t("openDemo"))}</button>
+      <button data-act="demo" data-anim="1" class="${btn.ghost}">${esc(t("replayDemo"))}</button>
+    </div>
+  </div>`;
+}
+function miniStrip(r) {
+  const b = r.summary.by_severity, total = Math.max(1, b.critical + b.major + b.minor);
+  return `<div class="mt-4 flex h-1.5 overflow-hidden rounded-full bg-line" aria-hidden="true">
+    <span class="bg-crit" style="width:${(b.critical / total) * 100}%"></span><span class="bg-major" style="width:${(b.major / total) * 100}%"></span><span class="bg-minor" style="width:${(b.minor / total) * 100}%"></span></div>
+  <div class="mt-2 flex gap-4 text-micro text-fog">${SEV_ORDER.map((s) => `<span><span class="font-mono ${SEV_CLS[s].text}">${b[s]}</span> ${esc(t("sevShort." + s))}</span>`).join("")}</div>`;
+}
+function historyCard() {
+  const items = S.history.length ? S.history.map((r) => `
+    <li><button data-act="open-run" data-id="${esc(r.id)}" class="focus-ring group flex w-full items-center gap-3 rounded-[10px] px-3 py-2.5 text-left transition-colors hover:bg-raised">
+      <span class="h-1.5 w-1.5 shrink-0 rounded-full ${r.status === "done" ? "bg-ok" : r.status === "failed" ? "bg-crit" : "bg-major"}"></span>
+      <span class="min-w-0 flex-1"><span class="block truncate font-mono text-[13px] text-ink">${esc(r.original_name)}</span>
+      <span class="block text-micro text-mute">${esc(t("status." + r.status))}, ${esc(new Date(r.created_at).toLocaleString(S.lang === "en" ? "en-GB" : "ru-RU", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }))}</span></span>
+    </button></li>`).join("") : `<li class="px-3 py-2 text-[13px] text-mute">${esc(t("recentEmpty"))}</li>`;
+  return `<div class="glass rounded-2xl p-2">
+    <h2 class="px-3 pb-1 pt-3 text-[15px] font-semibold">${esc(t("recent"))}</h2>
+    <ul class="scroll-thin max-h-[340px] overflow-auto">${items}</ul>
+  </div>
+  ${demoData ? `<button data-act="demo" data-anim="0" class="${btn.quiet} mt-3">${esc(t("openDemo"))}: ${esc(demoData.passport.document_title)}</button>` : ""}`;
+}
+function bindIntake() {
+  const form = $("#intake"), input = $("#file-input"), drop = $("#drop");
+  input?.addEventListener("change", () => pickFile(input.files[0]));
+  if (drop) {
+    ["dragenter", "dragover"].forEach((e) => drop.addEventListener(e, (ev) => { ev.preventDefault(); drop.classList.add("is-over"); }));
+    ["dragleave", "drop"].forEach((e) => drop.addEventListener(e, (ev) => { ev.preventDefault(); drop.classList.remove("is-over"); }));
+    drop.addEventListener("drop", (ev) => pickFile(ev.dataTransfer.files[0]));
+  }
+  $("#paste")?.addEventListener("input", (e) => { S.paste = e.target.value; const b = form.querySelector("[type=submit]"); b.disabled = !(S.mode === "live" && S.status?.ready && S.paste.trim()); });
+  $("#no-cache")?.addEventListener("change", (e) => { S.noCache = e.target.checked; });
+  form?.addEventListener("submit", (e) => { e.preventDefault(); submit(); });
+}
+function pickFile(f) {
+  if (!f) return;
+  const ext = (f.name.match(/\.[^.]+$/) || [""])[0].toLowerCase();
+  const formats = S.status?.formats || [".md", ".markdown", ".txt", ".pdf", ".docx"];
+  S.formError = "";
+  if (!formats.includes(ext)) S.formError = t("errFormat", { ext: ext || "—", list: formats.join(", ") });
+  else if (S.status?.max_upload_mb && f.size > S.status.max_upload_mb * 1048576) S.formError = t("errSize", { mb: S.status.max_upload_mb });
+  else S.file = f;
+  renderIntake();
+}
+
+// ============================================================ run lifecycle (live)
+async function submit() {
+  S.formError = "";
+  let file = S.inputTab === "file" ? S.file : (S.paste.trim() ? new File([S.paste], "pasted-requirements.md", { type: "text/markdown" }) : null);
+  if (!file) { S.formError = t("errEmpty"); return renderIntake(); }
+  const fd = new FormData(); fd.append("file", file); fd.append("no_cache", S.noCache ? "true" : "false");
+  try {
+    const run = await api("/runs/", { method: "POST", body: fd });
+    startScan(run);
+  } catch (e) { S.formError = e.message === "Failed to fetch" ? t("errNet") : e.message; renderIntake(); }
+}
+let pollTimer = null, tickTimer = null;
+function startScan(run) {
+  S.run = run; S.runId = run.id; S.log = []; S.lastMsg = ""; S.scanStart = Date.now(); S.view = "scan";
+  history.replaceState(null, "", "#run=" + run.id);
+  pushLog(run); render(); poll();
+}
+async function poll(fails = 0) {
+  clearTimeout(pollTimer);
+  try {
+    const run = await api(`/runs/${S.runId}/`);
+    S.run = run; pushLog(run);
+    if (run.status === "done") return finish(run.result, run.report_md || "");
+    if (run.status === "failed") { S.view = "failed"; return render(); }
+    renderScan();
+    pollTimer = setTimeout(() => poll(0), 1500);
+  } catch (e) {
+    if (fails < 6) pollTimer = setTimeout(() => poll(fails + 1), 2500);
+    else { S.run = { ...(S.run || {}), error: t("errNet") }; S.view = "failed"; render(); }
+  }
+}
+function pushLog(run) {
+  const msg = run.message || (run.status === "queued" ? t("queued") : "");
+  if (msg && msg !== S.lastMsg) { S.log.push({ at: Date.now() - S.scanStart, stage: run.stage || run.status, msg }); S.lastMsg = msg; }
+}
+function finish(result, reportMd) {
+  clearTimeout(pollTimer);
+  S.result = result; S.reportMd = reportMd; S.view = "results"; S.tab = "findings"; S.revealed = false;
+  S.f = { sev: new Set(), scope: "all", q: "", req: null }; S.openReqs = new Set();
+  S.sel = filtered()[0]?.fid || null;
+  render();
+  const b = result.summary.by_severity;
+  toast(t("done", { n: result.summary.findings_total, c: b.critical }));
+  if (S.mode === "live") refreshHistory();
+}
+async function openRun(id) {
+  try {
+    const run = await api(`/runs/${id}/`);
+    S.runId = id; history.replaceState(null, "", "#run=" + id);
+    if (run.status === "done") { S.mode = "live"; finish(run.result, run.report_md || ""); }
+    else if (run.status === "failed") { S.run = run; S.view = "failed"; render(); }
+    else { S.run = run; S.log = []; S.lastMsg = ""; S.scanStart = Date.parse(run.created_at) || Date.now(); S.view = "scan"; pushLog(run); render(); poll(); }
+  } catch (e) { toast(e.message); }
+}
+async function refreshHistory() {
+  try { S.history = await api("/runs/"); if (S.view === "intake") renderIntake(); } catch (e) { /* history is optional */ }
+}
+
+// ============================================================ demo run (simulated scan)
+function startDemo(animate) {
+  S.mode = S.status ? S.mode : "demo";
+  if (!demoData) return;
+  if (!animate || reduced()) { S.runId = null; return finish(demoData, ""); }
+  const N = demoData.summary.requirements, batches = Math.ceil(N / 6);
+  const steps = [["load", "Reading the document", .02], ["segment", "Segmenting the document into requirements", .05], ["review", `Reviewing requirements (0 of ${N})`, .2]];
+  for (let i = 1; i <= batches; i++) steps.push(["review", `Reviewing requirements: batch ${i} of ${batches}`, .2 + .55 * i / batches]);
+  steps.push(["set", "Reviewing the requirement set as a whole", .78], ["verify", "Self-checking critical and major findings", .88], ["rules", "Deterministic checks", .94], ["report", "Building the report", .97]);
+  S.run = { status: "running", stage: "load", message: "", progress: 0, original_name: demoData.passport.document_name };
+  S.log = []; S.lastMsg = ""; S.scanStart = Date.now(); S.view = "scan"; render();
+  let i = 0;
+  const next = () => {
+    if (i >= steps.length) return finish(demoData, "");
+    const [stage, message, progress] = steps[i++];
+    S.run = { ...S.run, stage, message, progress }; pushLog(S.run); renderScan();
+    pollTimer = setTimeout(next, stage === "review" ? 480 : 720);
+  };
+  next();
+}
+
+// ============================================================ render: scan
+function renderScan() {
+  if (S.view !== "scan") return;
+  const run = S.run || {}, pct = Math.round((run.progress || 0) * 100);
+  const cur = STAGES.indexOf(run.stage);
+  const queued = run.status === "queued";
+  const steps = STAGES.map((s, i) => {
+    const state = queued ? "todo" : i < cur ? "done" : i === cur ? "live" : "todo";
+    return `<li class="flex items-center gap-3 py-2">
+      <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${state === "done" ? "border-ok/40 bg-ok/10 text-ok" : state === "live" ? "border-ice/40 bg-ice/10" : "border-line text-mute"}">${state === "done" ? I.check : state === "live" ? I.spin : `<span class="font-mono text-micro">${i + 1}</span>`}</span>
+      <span class="text-[14px] ${state === "todo" ? "text-mute" : "text-ink"}">${esc(t("stages." + s))}</span>
+    </li>`;
+  }).join("");
+  const logLines = S.log.map((l) => `<div class="flex gap-3"><span class="shrink-0 text-mute">${clock(l.at)}</span><span class="w-16 shrink-0 text-fog">${esc(l.stage)}</span><span class="text-ink">${esc(l.msg)}</span></div>`).join("");
+
+  $("#view").innerHTML = `
+  <section class="mx-auto max-w-[1100px]">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <p class="font-mono text-[13px] text-fog">${esc(run.original_name || "")}</p>
+        <h1 class="mt-1 text-[28px] font-semibold tracking-[-0.015em]">${esc(queued ? t("queued") : t("scanning"))}</h1>
+      </div>
+      <div class="text-right">
+        <p class="font-mono text-[44px] font-medium leading-none tracking-[-0.03em]" aria-live="off">${pct}<span class="text-[22px] text-mute">%</span></p>
+        <p id="elapsed" class="mt-1 font-mono text-micro text-mute">${clock(Date.now() - S.scanStart)}</p>
+      </div>
+    </div>
+    <div class="mt-5 h-1 overflow-hidden rounded-full bg-line" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}">
+      <div class="bar-fill h-full rounded-full" style="width:${Math.max(2, pct)}%"></div>
+    </div>
+    <div class="mt-8 grid gap-6 md:grid-cols-[280px_1fr]">
+      <ol class="glass rounded-2xl px-5 py-3">${steps}</ol>
+      <div class="glass flex min-h-[320px] flex-col overflow-hidden rounded-2xl">
+        <div class="flex items-center justify-between border-b border-line px-4 py-2.5">
+          <span class="text-[13px] font-medium text-fog">${esc(t("log"))}</span>
+          <span class="font-mono text-micro text-mute">${esc(S.mode === "demo" ? demoData.passport.model : (S.status?.model || ""))}</span>
+        </div>
+        <div id="log" class="scroll-thin flex-1 space-y-1 overflow-auto bg-carbon/50 px-4 py-3 font-mono text-[12.5px] leading-[1.7]">${logLines}<div><span class="caret" aria-hidden="true"></span></div></div>
+      </div>
+    </div>
+    <p class="mt-6 max-w-[70ch] text-[13px] text-mute">${esc(t("scanNote"))}</p>
+  </section>`;
+  const log = $("#log"); if (log) log.scrollTop = log.scrollHeight;
+  clearInterval(tickTimer);
+  tickTimer = setInterval(() => { const e = $("#elapsed"); if (!e || S.view !== "scan") return clearInterval(tickTimer); e.textContent = clock(Date.now() - S.scanStart); }, 1000);
+}
+function renderFailed() {
+  $("#view").innerHTML = `<section class="mx-auto max-w-[680px] pt-10">
+    <div class="glass rounded-2xl p-6">
+      <div class="flex items-center gap-2 text-crit">${I.warn}<h1 class="text-[20px] font-semibold text-ink">${esc(t("failed"))}</h1></div>
+      <p class="mt-3 font-mono text-[13px] leading-[1.6] text-fog">${esc(S.run?.error || S.run?.message || "")}</p>
+      <button data-act="new" class="${btn.primary} mt-6">${esc(t("retry"))}</button>
+    </div></section>`;
+}
+
+// ============================================================ render: results
+function renderResults() {
+  const r = S.result, p = r.passport, s = r.summary, b = s.by_severity, v = r.verdict;
+  const tone = v.code === "yes" ? SEV_HEX.ok : v.code === "conditional" ? SEV_HEX.major : SEV_HEX.critical;
+  const score = readiness(r), sTone = scoreTone(score);
+  const total = Math.max(1, b.critical + b.major + b.minor);
+  const dateStr = (p.date || "").replace(/:\d\d (?=[+-])/, " ");
+
+  const passport = [
+    [t("generated"), dateStr], [t("model"), p.model], [t("agent"), p.agent_version], [t("duration"), fmtDur(p.duration_s)],
+  ].map(([k, val]) => `<div><dt class="text-micro text-mute">${esc(k)}</dt><dd class="mt-0.5 font-mono text-[12.5px] text-ink">${esc(val)}</dd></div>`).join("");
+
+  const counters = SEV_ORDER.map((sev) => {
+    const on = S.f.sev.has(sev);
+    return `<button data-act="sev" data-v="${sev}" aria-pressed="${on}" class="focus-ring group grid w-full grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1.5 rounded-[10px] px-3 py-2 text-left transition-colors ${on ? "bg-raised" : "hover:bg-raised/60"}">
+      <span class="flex items-center gap-2 text-[13px] text-fog"><span class="h-2 w-2 rounded-full ${SEV_CLS[sev].bg}"></span>${esc(t("sev." + sev))}</span>
+      <span class="font-mono text-[20px] font-medium leading-none ${SEV_CLS[sev].text}">${b[sev]}</span>
+      <span class="col-span-2 h-1 overflow-hidden rounded-full bg-line"><span class="block h-full rounded-full ${SEV_CLS[sev].bg}" style="width:${(b[sev] / total) * 100}%"></span></span>
+    </button>`;
+  }).join("");
+
+  const ver = r.verification || {};
+  const warn = (r.warnings || []).length ? `<details class="group no-print"><summary class="focus-ring flex cursor-pointer list-none items-center gap-2 rounded-md text-[13px] text-major">${I.warn}${esc(t("warnings"))} (${r.warnings.length})</summary><ul class="mt-2 space-y-1 pl-6 text-[13px] text-fog">${r.warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></details>` : "";
+
+  $("#view").innerHTML = `
+  ${S.mode === "demo" && !S.status ? `<div class="no-print mb-6 flex items-start gap-3 rounded-[10px] border border-major/25 bg-major/[0.06] px-4 py-3 text-[13px] text-ink"><span class="mt-0.5 text-major">${I.warn}</span><p>${esc(t("demoBanner"))}</p></div>` : ""}
+  <section>
+    <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+      <div class="min-w-0">
+        <p class="font-mono text-[13px] text-fog">${esc(p.document_name)}  <span class="text-mute">${p.document_lines} ${esc(t("lines"))}</span></p>
+        <h1 class="mt-1 text-[30px] font-semibold leading-tight tracking-[-0.02em] print-dark">${esc(p.document_title || p.document_name)}</h1>
+      </div>
+      <dl class="grid grid-cols-2 gap-x-8 gap-y-2 sm:grid-cols-4">${passport}</dl>
+    </div>
+
+    <div class="mt-7 grid gap-4 lg:grid-cols-12">
+      <div class="gate glass rounded-2xl p-6 lg:col-span-5" style="--tone:${tone}">
+        <p class="text-[13px] text-fog">${esc(t("canStart"))}</p>
+        <p class="mt-2 text-[44px] font-semibold leading-none tracking-[-0.03em]" style="color:${tone}">${esc(t("verdictWord." + v.code))}</p>
+        <p class="mt-4 max-w-[52ch] text-[14px] leading-[1.6] text-ink/90 print-dark">${esc(v.text)}</p>
+      </div>
+      <div class="glass flex items-center gap-5 rounded-2xl p-5 lg:col-span-3">
+        ${dial(score, sTone)}
+        <div class="min-w-0">
+          <p class="text-[14px] font-medium">${esc(t("readiness"))}</p>
+          <p class="mt-1 text-micro text-mute"><span class="font-mono text-ink">${s.requirements}</span> ${esc(t("reqTotal"))}, <span class="font-mono text-ink">${s.requirements_with_defects}</span> ${esc(t("reqWith"))}</p>
+          <details class="mt-2"><summary class="focus-ring cursor-pointer rounded text-micro text-fog underline decoration-line-strong underline-offset-4 hover:text-ink">${esc(t("readinessHow"))}</summary><p class="mt-2 text-micro leading-[1.5] text-fog">${esc(t("readinessFormula"))}</p></details>
+        </div>
+      </div>
+      <div class="glass flex flex-col justify-center gap-1 rounded-2xl p-2 lg:col-span-4">${counters}</div>
+    </div>
+
+    <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 rounded-[10px] border border-line px-4 py-2.5 text-[13px] text-fog">
+      <span class="inline-flex items-center gap-1.5"><span class="text-ok">${I.check}</span>${esc(t("trustQuotes"))}: <span class="font-mono text-ink">${r.dropped?.count ?? 0}</span> ${esc(t("dropped"))}</span>
+      ${ver.enabled ? `<span>${esc(t("trustVerify"))}: <span class="font-mono text-ink">${ver.checked}</span> ${esc(t("checked"))}, <span class="font-mono text-ink">${ver.confirmed}</span> ${esc(t("confirmed"))}, <span class="font-mono text-ink">${ver.downgraded}</span> ${esc(t("downgraded"))}, <span class="font-mono text-ink">${ver.rejected}</span> ${esc(t("rejected"))}</span>` : ""}
+      <span>${esc(t("trustModel"))}: <span class="font-mono text-ink">${p.llm_calls}</span>, ${esc(t("cache"))} <span class="font-mono text-ink">${p.llm_cache_hits}</span></span>
+      ${warn}
+    </div>
+  </section>
+  <section id="workspace" class="mt-8">${S.exec ? execView() : analystView()}</section>`;
+  animateDial(score);
+  bindWorkspace();
+}
+
+function dial(score, tone) {
+  const r = 46, c = 2 * Math.PI * r, col = SEV_HEX[tone];
+  return `<div class="relative h-[112px] w-[112px] shrink-0" role="img" aria-label="${esc(t("readiness"))}: ${score} / 100">
+    <svg viewBox="0 0 112 112" class="h-full w-full -rotate-90">
+      <circle cx="56" cy="56" r="${r}" fill="none" style="stroke:var(--color-line)" stroke-width="7"/>
+      ${Array.from({ length: 40 }, (_, i) => { const a = (i / 40) * 2 * Math.PI; return `<line x1="${56 + 53 * Math.cos(a)}" y1="${56 + 53 * Math.sin(a)}" x2="${56 + 55.5 * Math.cos(a)}" y2="${56 + 55.5 * Math.sin(a)}" style="stroke:var(--color-line-strong)" stroke-width="1"/>`; }).join("")}
+      <circle id="dial-arc" cx="56" cy="56" r="${r}" fill="none" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c}" style="stroke:${col};transition:stroke-dashoffset .9s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 0 6px color-mix(in srgb, ${col} 40%, transparent))"/>
+    </svg>
+    <div class="absolute inset-0 flex flex-col items-center justify-center"><span id="dial-num" class="font-mono text-[30px] font-medium leading-none" style="color:${col}">0</span><span class="mt-1 font-mono text-micro text-mute">/ 100</span></div>
+  </div>`;
+}
+function animateDial(score) {
+  const arc = $("#dial-arc"), num = $("#dial-num"); if (!arc) return;
+  const c = 2 * Math.PI * 46, target = c * (1 - score / 100);
+  if (reduced() || S.revealed) { arc.style.transition = "none"; arc.style.strokeDashoffset = target; num.textContent = score; return; }
+  requestAnimationFrame(() => { arc.style.strokeDashoffset = target; });
+  const t0 = performance.now();
+  const step = (now) => { const k = Math.min(1, (now - t0) / 900); num.textContent = Math.round(score * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
+// ---------- analyst workspace
+function analystView() {
+  const r = S.result;
+  const counts = { findings: r.findings.length, reqs: r.segments.length, set: r.set_properties.length };
+  const tabs = ["findings", "reqs", "set", "graph", "report"].map((k) => `<button role="tab" data-act="tab" data-v="${k}" aria-selected="${S.tab === k}" class="focus-ring relative -mb-px flex items-center gap-2 border-b-2 px-1 pb-3 pt-1 text-[14px] font-medium transition-colors ${S.tab === k ? "border-ice text-ink" : "border-transparent text-fog hover:text-ink"}">${esc(t("tabs." + k))}${counts[k] != null ? `<span class="font-mono text-micro text-mute">${counts[k]}</span>` : ""}</button>`).join("");
+  const body = { findings: findingsView, reqs: reqsView, set: setView, graph: graphView, report: reportView }[S.tab]();
+  return `<div class="no-print flex gap-6 overflow-x-auto border-b border-line" role="tablist">${tabs}</div><div class="pt-6">${body}</div>`;
+}
+
+function findingsView() {
+  const list = filtered();
+  if (S.sel && !list.some((f) => f.fid === S.sel)) S.sel = list[0]?.fid || null;
+  const sel = S.result.findings.find((f) => f.fid === S.sel);
+  const filtersOn = S.f.sev.size || S.f.scope !== "all" || S.f.q || S.f.req;
+  const rows = list.map((f, i) => {
+    const c = SEV_CLS[f.severity];
+    const active = f.fid === S.sel;
+    return `<li><button data-act="sel" data-v="${esc(f.fid)}" aria-current="${active}" class="focus-ring row-enter group relative flex w-full gap-3 rounded-[10px] py-3 pl-4 pr-3 text-left transition-colors duration-150 ${active ? "bg-raised" : "hover:bg-raised/60"}" style="animation-delay:${Math.min(i, 12) * 18}ms">
+      <span class="absolute left-0 top-3 bottom-3 w-[3px] rounded-full ${c.bg} ${active ? "" : "opacity-60"}"></span>
+      <span class="min-w-0 flex-1">
+        <span class="flex items-center gap-2 text-micro"><span class="font-mono font-semibold ${c.text}">${esc(f.fid)}</span><span class="text-fog">${esc(crit(f.criterion))}</span><span class="ml-auto font-mono text-mute">${esc(f.where || "")}</span></span>
+        <span class="mt-1 line-clamp-2 text-[13px] leading-[1.5] ${active ? "text-ink" : "text-ink/80"}">${esc(f.explanation)}</span>
+      </span>
+    </button></li>`;
+  }).join("");
+
+  return `<div class="grid gap-5 lg:grid-cols-[64px_minmax(300px,380px)_1fr]">
+    <div class="hidden lg:block">${xray()}</div>
+    <div class="min-w-0">
+      <div class="space-y-3">
+        <label class="relative block">
+          <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-mute">${I.search}</span>
+          <input id="q" type="search" value="${esc(S.f.q)}" placeholder="${esc(t("search"))}" class="focus-ring w-full rounded-lg border border-line bg-panel py-2 pl-9 pr-10 text-[13px] text-ink placeholder:text-mute">
+          <kbd class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 rounded border border-line px-1.5 font-mono text-micro text-mute">/</kbd>
+        </label>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex rounded-lg border border-line bg-panel p-0.5">${["all", "req", "set"].map((k) => `<button data-act="scope" data-v="${k}" aria-pressed="${S.f.scope === k}" class="focus-ring rounded-md px-2.5 py-1 text-micro font-medium transition-colors ${S.f.scope === k ? "bg-raised text-ink" : "text-fog hover:text-ink"}">${esc(t("scope." + k))}</button>`).join("")}</div>
+          ${S.f.req ? `<button data-act="unreq" class="inline-flex items-center gap-1 rounded-md border border-ice/30 bg-ice/10 px-2 py-1 font-mono text-micro text-ice">${esc(S.f.req)} ${I.x}</button>` : ""}
+          ${filtersOn ? `<button data-act="clear" class="${btn.quiet} text-micro">${esc(t("clear"))}</button>` : ""}
+        </div>
+      </div>
+      <ul id="flist" class="scroll-thin mt-3 max-h-[640px] space-y-0.5 overflow-auto pr-1">${rows || `<li class="rounded-[10px] border border-dashed border-line px-4 py-8 text-center text-[13px] text-fog">${esc(t("nothing"))}</li>`}</ul>
+      <p class="no-print mt-3 hidden font-mono text-micro text-mute lg:block">${esc(t("keys"))}</p>
+    </div>
+    <div class="min-w-0">${sel ? detail(sel, list) : ""}</div>
+  </div>`;
+}
+
+function xray() {
+  const r = S.result, N = docLines(r), H = 640, W = 64, lh = H / N;
+  const segLines = new Set(); r.segments.forEach((sg) => { for (let i = sg.line_start; i <= (sg.line_end || sg.line_start); i++) segLines.add(i); });
+  const lineSev = new Map();
+  r.findings.forEach((f) => [f.lines, f.related_lines].forEach((ln) => { if (!ln) return; for (let i = ln[0]; i <= ln[1]; i++) { const cur = lineSev.get(i); if (!cur || SEV_ORDER.indexOf(f.severity) < SEV_ORDER.indexOf(cur.sev)) lineSev.set(i, { sev: f.severity, fid: f.fid }); } }));
+  const sel = r.findings.find((f) => f.fid === S.sel);
+  const selLines = new Set(); if (sel) [sel.lines, sel.related_lines].forEach((ln) => { if (ln) for (let i = ln[0]; i <= ln[1]; i++) selLines.add(i); });
+  const anim = !S.revealed && !reduced();
+  let base = "", marks = "", selm = "";
+  for (let i = 1; i <= N; i++) { if (segLines.has(i)) base += `<rect x="6" y="${(i - 1) * lh}" width="${W - 26}" height="${Math.max(1, lh - 0.6)}" style="fill:var(--color-line)"/>`; }
+  lineSev.forEach((v, i) => {
+    const y = (i - 1) * lh, h = Math.max(2.5, lh - 0.4);
+    marks += `<rect class="${anim ? "xr-mark " : ""}cursor-pointer" style="--d:${anim ? ((i / N) * 1.5).toFixed(2) + "s" : "0s"};fill:${SEV_HEX[v.sev]}" data-act="xline" data-v="${i}" x="6" y="${y}" width="${W - 12}" height="${h}" rx="1"><title>${esc(t("line"))} ${i}: ${esc(v.fid)}</title></rect>`;
+  });
+  selLines.forEach((i) => { selm += `<rect class="xr-sel pointer-events-none" x="1" y="${(i - 1) * lh - 1}" width="${W - 2}" height="${Math.max(4, lh + 1.6)}" rx="2" fill="none" style="stroke:var(--color-ice)" stroke-width="1.25"/>`; });
+  return `<figure class="sticky top-20">
+    <figcaption class="mb-2 text-micro leading-tight text-fog" title="${esc(t("xrayHint"))}">${esc(t("xray"))}</figcaption>
+    <div class="relative overflow-hidden rounded-[10px] border border-line bg-carbon/70">
+      <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="block" aria-label="${esc(t("xrayHint"))}" role="img">
+        ${base}${marks}${selm}
+        ${anim ? `<rect class="xr-beam pointer-events-none" style="--h:${H}px" x="0" y="-8" width="${W}" height="8" fill="url(#beam)"/>` : ""}
+        <defs><linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--color-ice)" stop-opacity="0"/><stop offset="1" style="stop-color:var(--color-ice)" stop-opacity=".7"/></linearGradient></defs>
+      </svg>
+    </div>
+    <div class="mt-1.5 flex justify-between font-mono text-micro text-mute"><span>1</span><span>${N}</span></div>
+  </figure>`;
+}
+
+function detail(f, list) {
+  const c = SEV_CLS[f.severity], idx = list.findIndex((x) => x.fid === f.fid), cr = CRIT[f.criterion] || CRIT.OTHER;
+  const quoteBlock = (label, lines, text, tone) => `
+    <div class="min-w-0 overflow-hidden rounded-[10px] border ${tone === "doc" ? "border-crit/20 bg-crit/[0.045]" : tone === "rel" ? "border-major/20 bg-major/[0.04]" : "border-ok/20 bg-ok/[0.045]"}">
+      <div class="flex items-center justify-between border-b ${tone === "doc" ? "border-crit/15" : tone === "rel" ? "border-major/15" : "border-ok/15"} px-3 py-2 text-micro">
+        <span class="font-medium ${tone === "doc" ? "text-crit" : tone === "rel" ? "text-major" : "text-ok"}">${esc(label)}</span>
+        ${lines ? `<span class="font-mono text-mute">${esc(fmtLines(lines))}</span>` : ""}
+      </div>
+      <div class="flex">
+        ${lines ? `<span class="select-none border-r border-white/5 px-2.5 py-3 text-right font-mono text-micro leading-[1.7] text-mute">${lines[0]}</span>` : ""}
+        <p class="min-w-0 flex-1 whitespace-pre-wrap break-words px-3 py-3 ${tone === "fix" ? "font-sans text-[14px] leading-[1.6]" : "font-mono text-[13px] leading-[1.7]"} text-ink"><span class="${tone === "fix" ? "" : "select-all"}">${tone === "fix" ? "" : `<span class="text-mute">${tone === "doc" ? "−" : "↔"} </span>`}${esc(text)}</span></p>
+      </div>
+    </div>`;
+  const reqs = [...new Set([f.req_id, ...(f.req_ids || [])].filter(Boolean))];
+  return `<article class="glass rounded-2xl lg:sticky lg:top-20 p-5 sm:p-6" aria-labelledby="fd-title">
+    <header class="flex flex-wrap items-center gap-2">
+      ${sevBadge(f.severity)}
+      <span class="font-mono text-[13px] font-semibold ${c.text}">${esc(f.fid)}</span>
+      ${chip(esc(cr.std))}
+      <span class="ml-auto inline-flex items-center gap-1 no-print">
+        <button data-act="step" data-v="-1" class="${btn.quiet}" ${idx <= 0 ? "disabled" : ""} aria-label="${esc(t("prev"))}" title="k">${I.up}</button>
+        <span class="font-mono text-micro text-mute">${idx + 1} / ${list.length}</span>
+        <button data-act="step" data-v="1" class="${btn.quiet}" ${idx >= list.length - 1 ? "disabled" : ""} aria-label="${esc(t("next"))}" title="j">${I.down}</button>
+      </span>
+    </header>
+    <h2 id="fd-title" class="mt-4 text-[20px] font-semibold leading-[1.3]">${esc(crit(f.criterion))}<span class="font-normal text-fog">, ${esc(f.where || fmtLines(f.lines))}</span></h2>
+    <p class="mt-3 max-w-[72ch] text-[14px] leading-[1.65] text-ink/90">${esc(f.explanation)}</p>
+    <div class="mt-5 grid gap-3 xl:grid-cols-2">
+      ${quoteBlock(t("inDoc"), f.lines, f.quote, "doc")}
+      ${quoteBlock(t("fix"), null, f.suggestion, "fix")}
+    </div>
+    ${f.related_quote ? `<div class="mt-3">${quoteBlock(t("related"), f.related_lines, f.related_quote, "rel")}</div>` : ""}
+    <footer class="mt-5 flex flex-wrap items-center gap-2">
+      ${chip(esc(t("src." + (f.source === "rule" ? "rule" : "llm"))))}
+      ${chip(esc(t("ver." + (f.verification || ""))), f.verification === "confirmed" ? "text-ok" : "")}
+      ${f.policy_note ? chip(esc(f.policy_note)) : ""}
+      <span class="ml-auto flex flex-wrap gap-2 no-print">
+        ${reqs.map((rid) => `<button data-act="goreq" data-v="${esc(rid)}" class="${btn.ghost} font-mono">${esc(rid)}</button>`).join("")}
+        <button data-act="copyfix" data-v="${esc(f.fid)}" class="${btn.ghost}">${I.copy}<span>${esc(t("copy"))}</span></button>
+      </span>
+    </footer>
+    ${f.verification_note ? `<p class="mt-4 border-t border-line pt-3 text-micro text-mute">${esc(f.verification_note)}</p>` : ""}
+  </article>`;
+}
+
+function highlight(text, rid) {
+  // underline every finding quote that occurs verbatim inside the requirement quote
+  let html = esc(text);
+  findingsFor(rid).sort((a, b) => (b.quote || "").length - (a.quote || "").length).forEach((f) => {
+    const q = esc(f.quote || ""); if (!q || q === html || !html.includes(q)) return;
+    html = html.replace(q, `<mark class="hl" style="--tone:${SEV_HEX[f.severity]}" title="${esc(f.fid)}">${q}</mark>`);
+  });
+  return html;
+}
+function reqsView() {
+  const r = S.result;
+  const rows = r.segments.map((sg) => {
+    const fs = findingsFor(sg.rid), worst = worstSeverity(fs), open = S.openReqs.has(sg.rid);
+    const dots = fs.length ? SEV_ORDER.map((s) => { const n = fs.filter((f) => f.severity === s).length; return n ? `<span class="inline-flex items-center gap-1 font-mono text-micro ${SEV_CLS[s].text}"><span class="h-1.5 w-1.5 rounded-full ${SEV_CLS[s].bg}"></span>${n}</span>` : ""; }).join("") : `<span class="text-micro text-ok">${esc(t("clean"))}</span>`;
+    return `<tr class="border-t border-line align-top transition-colors hover:bg-raised/40">
+      <td class="py-3 pl-4 pr-3"><button data-act="toggle-req" data-v="${esc(sg.rid)}" aria-expanded="${open}" class="focus-ring inline-flex items-center gap-2 rounded font-mono text-[13px] font-medium text-ink"><span class="h-4 w-[3px] rounded-full ${worst ? SEV_CLS[worst].bg : "bg-ok/60"}"></span>${esc(sg.rid)}</button></td>
+      <td class="py-3 pr-3 font-mono text-[13px] text-fog">${esc(sg.doc_id || "—")}</td>
+      <td class="hidden py-3 pr-3 text-[13px] text-fog md:table-cell">${esc((KIND[sg.kind] || KIND.other)[S.lang])}</td>
+      <td class="py-3 pr-3 text-[13px] text-ink">${esc(sg.summary)}${open ? `<p class="mt-2 max-w-[80ch] rounded-lg border border-line bg-carbon/60 px-3 py-2 font-mono text-[12.5px] leading-[1.7] text-ink/90">${highlight(sg.quote, sg.rid)}</p>` : ""}</td>
+      <td class="hidden py-3 pr-3 font-mono text-micro text-mute sm:table-cell">${esc(fmtLines([sg.line_start, sg.line_end || sg.line_start]))}</td>
+      <td class="py-3 pr-4"><button data-act="filterreq" data-v="${esc(sg.rid)}" class="focus-ring inline-flex flex-wrap gap-2 rounded" ${fs.length ? "" : "disabled"}>${dots}</button></td>
+    </tr>`;
+  }).join("");
+  return `<div class="glass overflow-x-auto rounded-2xl">
+    <table class="w-full min-w-[640px] text-left">
+      <thead><tr class="text-micro text-mute"><th class="py-3 pl-4 pr-3 font-medium">${esc(t("colRid"))}</th><th class="py-3 pr-3 font-medium">${esc(t("colDid"))}</th><th class="hidden py-3 pr-3 font-medium md:table-cell">${esc(t("colKind"))}</th><th class="py-3 pr-3 font-medium">${esc(t("colSum"))}</th><th class="hidden py-3 pr-3 font-medium sm:table-cell">${esc(t("colLoc"))}</th><th class="py-3 pr-4 font-medium">${esc(t("colF"))}</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>`;
+}
+
+function setView() {
+  const r = S.result;
+  const byFid = Object.fromEntries(r.findings.map((f) => [f.fid, f]));
+  const items = r.set_properties.map((p) => {
+    const fs = (p.findings || []).map((id) => byFid[id]).filter(Boolean), worst = worstSeverity(fs);
+    return `<li class="grid gap-3 border-t border-line px-5 py-4 first:border-t-0 md:grid-cols-[260px_1fr]">
+      <div><p class="text-[14px] font-medium">${esc(p.property)}</p><p class="mt-0.5 font-mono text-micro text-mute">${esc(p.std)}</p></div>
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="mr-2 inline-flex items-center gap-2 text-[13px] ${worst ? SEV_CLS[worst].text : "text-ok"}"><span class="h-2 w-2 rounded-full ${worst ? SEV_CLS[worst].bg : "bg-ok"}"></span>${esc(p.status)}</span>
+        ${fs.map((f) => `<button data-act="gofid" data-v="${esc(f.fid)}" class="focus-ring inline-flex items-center gap-1.5 rounded-md border ${SEV_CLS[f.severity].border} ${SEV_CLS[f.severity].soft} px-2 py-0.5 font-mono text-micro ${SEV_CLS[f.severity].text} transition-colors hover:brightness-125">${esc(f.fid)}</button>`).join("")}
+      </div></li>`;
+  }).join("");
+  return `<p class="mb-4 max-w-[72ch] text-[13px] text-fog">${esc(t("setIntro"))}</p><ul class="glass rounded-2xl">${items}</ul>`;
+}
+
+function graphView() {
+  const r = S.result, segs = r.segments, n = segs.length;
+  const links = r.findings.filter((f) => (f.req_ids || []).length >= 2);
+  if (!links.length) return `<p class="text-[13px] text-fog">${esc(t("graphEmpty"))}</p>`;
+  const W = 640, H = 560, cx = W / 2, cy = H / 2, R = 220;
+  const pos = {}; segs.forEach((sg, i) => { const a = -Math.PI / 2 + (i / n) * 2 * Math.PI; pos[sg.rid] = { x: cx + R * Math.cos(a), y: cy + R * Math.sin(a), a }; });
+  const involved = new Set(links.flatMap((f) => f.req_ids));
+  const edges = links.map((f) => {
+    const ids = f.req_ids.filter((id) => pos[id]); let d = "";
+    for (let i = 0; i < ids.length - 1; i++) { const a = pos[ids[i]], b = pos[ids[i + 1]]; d += `M${a.x.toFixed(1)},${a.y.toFixed(1)} Q${cx},${cy} ${b.x.toFixed(1)},${b.y.toFixed(1)} `; }
+    const on = S.sel === f.fid;
+    return `<g class="cursor-pointer" data-act="gofid" data-v="${esc(f.fid)}"><path d="${d}" fill="none" stroke="transparent" stroke-width="14"/><path d="${d}" fill="none" style="stroke:${SEV_HEX[f.severity]}" stroke-width="${on ? 2.5 : 1.5}" stroke-opacity="${on ? 1 : 0.65}" class="transition-all duration-150 hover:[stroke-opacity:1] hover:[stroke-width:2.5]"><title>${esc(f.fid)}: ${esc(crit(f.criterion))} (${esc(f.req_ids.join(", "))})</title></path></g>`;
+  }).join("");
+  const nodes = segs.map((sg) => {
+    const p = pos[sg.rid], fs = findingsFor(sg.rid), w = worstSeverity(fs), inv = involved.has(sg.rid);
+    const lx = cx + (R + 22) * Math.cos(p.a), ly = cy + (R + 22) * Math.sin(p.a), anchor = Math.cos(p.a) > 0.2 ? "start" : Math.cos(p.a) < -0.2 ? "end" : "middle";
+    return `<g data-act="filterreq" data-v="${esc(sg.rid)}" class="cursor-pointer"><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${inv ? 6 : 3.5}" style="fill:${w ? SEV_HEX[w] : "var(--color-line-strong)"};stroke:var(--color-carbon)" fill-opacity="${inv ? 1 : 0.55}" stroke-width="2"><title>${esc(sg.rid)}${sg.doc_id ? " (" + esc(sg.doc_id) + ")" : ""}: ${esc(sg.summary)}</title></circle>
+      ${inv ? `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="${anchor}" class="fill-fog font-mono" font-size="11">${esc(sg.rid)}${sg.doc_id ? " " + esc(sg.doc_id) : ""}</text>` : ""}</g>`;
+  }).join("");
+  const legend = links.map((f) => `<li><button data-act="gofid" data-v="${esc(f.fid)}" class="focus-ring flex w-full items-start gap-3 rounded-[10px] px-3 py-2 text-left transition-colors hover:bg-raised">
+      <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full ${SEV_CLS[f.severity].bg}"></span>
+      <span class="min-w-0"><span class="block font-mono text-micro"><span class="${SEV_CLS[f.severity].text}">${esc(f.fid)}</span> <span class="text-fog">${esc(f.req_ids.join(" ↔ "))}</span></span><span class="block text-[13px] text-ink/90">${esc(crit(f.criterion))}</span></span></button></li>`).join("");
+  return `<p class="mb-4 max-w-[72ch] text-[13px] text-fog">${esc(t("graphIntro"))}</p>
+  <div class="grid gap-5 lg:grid-cols-[1fr_320px]">
+    <div class="glass overflow-hidden rounded-2xl p-2"><svg viewBox="0 0 ${W} ${H}" class="mx-auto block h-auto w-full max-w-[720px]" role="img" aria-label="${esc(t("tabs.graph"))}">
+      <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" style="stroke:var(--color-line-strong)" stroke-dasharray="2 5"/>${edges}${nodes}</svg></div>
+    <div class="glass rounded-2xl p-2"><h3 class="px-3 pb-1 pt-2 text-[14px] font-medium">${esc(t("links"))}</h3><ul>${legend}</ul></div>
+  </div>`;
+}
+
+function reportView() {
+  const live = S.mode === "live" && S.runId && S.reportMd;
+  const actions = `<div class="flex flex-wrap gap-2">
+    ${live ? `<a href="/api/runs/${esc(S.runId)}/report/?download=1" class="${btn.ghost}">${I.dl}${esc(t("download"))}</a><button data-act="copyreport" class="${btn.ghost}">${I.copy}<span>${esc(t("copyReport"))}</span></button>` : ""}
+    <button data-act="json" class="${btn.ghost}">${I.dl}${esc(t("json"))}</button></div>`;
+  return `<div class="mb-4 flex flex-wrap items-center justify-between gap-3"><p class="text-[13px] text-fog">${esc(live ? t("reportIntro") : t("reportDemo"))}</p>${actions}</div>
+  ${live ? `<pre class="glass scroll-thin max-h-[720px] overflow-auto whitespace-pre-wrap break-words rounded-2xl p-5 font-mono text-[12.5px] leading-[1.7] text-ink/90">${esc(S.reportMd)}</pre>` : ""}`;
+}
+
+// ---------- executive view
+function execView() {
+  const r = S.result, byFid = Object.fromEntries(r.findings.map((f) => [f.fid, f]));
+  const pr = (r.verdict.priority || []).map((line) => {
+    const m = line.match(/^\[(D-\d+)[^\]]*\]\s*([^:]*):\s*([\s\S]*)$/);
+    const f = m && byFid[m[1]];
+    return { fid: m ? m[1] : "", where: m ? m[2] : "", text: m ? m[3] : line, sev: f?.severity || "major", f };
+  });
+  const items = pr.map((it, i) => `<li class="grid grid-cols-[28px_1fr] gap-3 border-t border-line py-4 first:border-t-0">
+      <span class="font-mono text-[13px] text-mute">${i + 1}</span>
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-2">${sevBadge(it.sev)}<button data-act="gofid" data-v="${esc(it.fid)}" class="focus-ring rounded font-mono text-[13px] font-semibold ${SEV_CLS[it.sev].text} hover:underline">${esc(it.fid)}</button><span class="font-mono text-micro text-fog">${esc(it.where)}</span>${it.f ? `<span class="text-micro text-fog">${esc(crit(it.f.criterion))}</span>` : ""}</div>
+        <p class="mt-1.5 max-w-[80ch] text-[14px] leading-[1.6] text-ink print-dark">${esc(it.text)}</p>
+      </div></li>`).join("");
+  return `<div class="grid gap-6 lg:grid-cols-12">
+    <div class="lg:col-span-8">
+      <div class="mb-4 flex items-end justify-between gap-4"><div><h2 class="text-[20px] font-semibold">${esc(t("priority"))}</h2><p class="mt-1 text-[13px] text-fog">${esc(t("execNote"))}</p></div>
+      <button data-act="print" class="${btn.ghost} no-print">${I.print}${esc(t("print"))}</button></div>
+      <ol class="glass rounded-2xl px-5">${items}</ol>
+    </div>
+    <aside class="space-y-4 lg:col-span-4">
+      <div class="glass rounded-2xl p-5"><h3 class="text-[14px] font-medium">${esc(t("tabs.findings"))}</h3>${miniStrip(r)}</div>
+      <div class="glass rounded-2xl p-5"><h3 class="text-[14px] font-medium">${esc(t("tabs.set"))}</h3>
+        <ul class="mt-3 space-y-2">${r.set_properties.map((p) => { const fs = (p.findings || []).map((id) => byFid[id]).filter(Boolean), w = worstSeverity(fs); return `<li class="flex items-center gap-2.5 text-[13px]"><span class="h-2 w-2 shrink-0 rounded-full ${w ? SEV_CLS[w].bg : "bg-ok"}"></span><span class="text-ink print-dark">${esc(p.property)}</span></li>`; }).join("")}</ul></div>
+    </aside>
+  </div>`;
+}
+
+// ============================================================ workspace events
+function bindWorkspace() {
+  const q = $("#q");
+  if (q) q.addEventListener("input", (e) => { S.f.q = e.target.value; const pos = e.target.selectionStart; rerenderWorkspace(); const n = $("#q"); n.focus(); n.setSelectionRange(pos, pos); });
+  if (!S.revealed) setTimeout(() => { S.revealed = true; }, 1800);
+}
+function rerenderWorkspace() {
+  const w = $("#workspace"); if (!w) return;
+  S.revealed = true;
+  w.innerHTML = S.exec ? execView() : analystView();
+  bindWorkspace();
+  const active = $("#flist [aria-current=true]"); if (active) active.scrollIntoView({ block: "nearest" });
+}
+function select(fid, { focusList = false } = {}) {
+  S.sel = fid; rerenderWorkspace();
+  if (focusList) $("#flist [aria-current=true]")?.focus();
+}
+function goFinding(fid) {
+  S.exec = false; S.tab = "findings";
+  const f = S.result.findings.find((x) => x.fid === fid);
+  if (f && !filtered().some((x) => x.fid === fid)) S.f = { sev: new Set(), scope: "all", q: "", req: null };
+  S.sel = fid; renderTop(); rerenderWorkspace();
+  $("#workspace")?.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
+}
+async function copy(text, btnEl) {
+  try { await navigator.clipboard.writeText(text); } catch (e) { const ta = document.createElement("textarea"); ta.value = text; document.body.append(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+  if (btnEl) { const span = btnEl.querySelector("span"); const old = span.textContent; span.textContent = t("copied"); btnEl.classList.add("border-ok/40", "text-ok"); setTimeout(() => { span.textContent = old; btnEl.classList.remove("border-ok/40", "text-ok"); }, 1600); }
+}
+function toast(msg) {
+  const root = $("#toast-root");
+  root.innerHTML = `<div role="status" class="toast glass fixed bottom-6 left-1/2 z-50 flex w-max max-w-[calc(100vw-2rem)] items-center gap-2 rounded-full px-4 py-2.5 text-[13px] text-ink"><span class="text-ok">${I.check}</span>${esc(msg)}</div>`;
+}
+
+document.addEventListener("click", (e) => {
+  const el = e.target.closest("[data-act]"); if (!el || el.disabled) return;
+  const act = el.dataset.act, v = el.dataset.v;
+  switch (act) {
+    case "home": case "new":
+      clearTimeout(pollTimer); S.view = "intake"; S.result = null; S.file = null; S.formError = ""; history.replaceState(null, "", location.pathname + location.search); render(); if (S.mode === "live") refreshHistory(); break;
+    case "theme": setTheme(S.theme === "dark" ? "light" : "dark", el); break;
+    case "lang": S.lang = S.lang === "ru" ? "en" : "ru"; store("rq.lang", S.lang); document.documentElement.lang = S.lang; render(); break;
+    case "intab": S.inputTab = v; S.formError = ""; renderIntake(); break;
+    case "clear-file": S.file = null; renderIntake(); break;
+    case "demo": startDemo(el.dataset.anim === "1"); break;
+    case "open-run": openRun(el.dataset.id); break;
+    case "exec": S.exec = v === "1"; renderTop(); rerenderWorkspace(); break;
+    case "tab": S.tab = v; rerenderWorkspace(); break;
+    case "sev": S.revealed = true; S.f.sev.has(v) ? S.f.sev.delete(v) : S.f.sev.add(v); S.exec = false; S.tab = "findings"; renderResults(); renderTop(); break;
+    case "scope": S.f.scope = v; rerenderWorkspace(); break;
+    case "clear": S.revealed = true; S.f = { sev: new Set(), scope: "all", q: "", req: null }; renderResults(); break;
+    case "unreq": S.f.req = null; rerenderWorkspace(); break;
+    case "sel": select(v); break;
+    case "step": { const list = filtered(), i = list.findIndex((f) => f.fid === S.sel), n = list[i + Number(v)]; if (n) select(n.fid, { focusList: true }); break; }
+    case "xline": { const line = Number(v), list = S.result.findings.filter((f) => [f.lines, f.related_lines].some((ln) => ln && line >= ln[0] && line <= ln[1])); if (list.length) goFinding(list.sort((a, b) => SEV_ORDER.indexOf(a.severity) - SEV_ORDER.indexOf(b.severity))[0].fid); break; }
+    case "gofid": goFinding(v); break;
+    case "goreq": S.exec = false; S.tab = "reqs"; S.openReqs.add(v); rerenderWorkspace(); break;
+    case "toggle-req": S.openReqs.has(v) ? S.openReqs.delete(v) : S.openReqs.add(v); rerenderWorkspace(); break;
+    case "filterreq": S.exec = false; S.tab = "findings"; S.f.req = v; S.sel = null; renderTop(); rerenderWorkspace(); break;
+    case "copyfix": { const f = S.result.findings.find((x) => x.fid === v); copy(f.suggestion, el); break; }
+    case "copyreport": copy(S.reportMd, el); break;
+    case "json": { const blob = new Blob([JSON.stringify(S.result, null, 2)], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "reqcheck-result.json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); break; }
+    case "print": window.print(); break;
+  }
+});
+document.addEventListener("keydown", (e) => {
+  const typingAny = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName);
+  if (e.key === "t" && !typingAny && !e.metaKey && !e.ctrlKey && !e.altKey) { setTheme(S.theme === "dark" ? "light" : "dark", $("[data-act=theme]")); return; }
+  if (S.view !== "results") return;
+  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName);
+  if (e.key === "Escape") { if (typing) document.activeElement.blur(); S.f = { sev: new Set(), scope: "all", q: "", req: null }; renderResults(); return; }
+  if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === "/") { e.preventDefault(); S.exec = false; S.tab = "findings"; renderTop(); rerenderWorkspace(); $("#q")?.focus(); }
+  else if (e.key === "e") { S.exec = !S.exec; renderTop(); rerenderWorkspace(); }
+  else if ((e.key === "j" || e.key === "k") && S.tab === "findings" && !S.exec) {
+    const list = filtered(), i = list.findIndex((f) => f.fid === S.sel), n = list[i + (e.key === "j" ? 1 : -1)];
+    if (n) { e.preventDefault(); select(n.fid, { focusList: true }); }
+  }
+});
+
+// ============================================================ theme
+function setTheme(next, originEl) {
+  const root = document.documentElement;
+  const apply = () => { S.theme = next; root.dataset.theme = next; store("rq.theme", next); renderTop(); };
+  if (reduced()) return apply();
+  if (!document.startViewTransition) {
+    // fallback: short colour cross-fade
+    root.classList.add("theme-fade"); apply();
+    return setTimeout(() => root.classList.remove("theme-fade"), 400);
+  }
+  // circular reveal that grows from the toggle button
+  const r = originEl?.getBoundingClientRect();
+  const x = r ? r.left + r.width / 2 : innerWidth - 40, y = r ? r.top + r.height / 2 : 28;
+  const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  const vt = document.startViewTransition(apply);
+  vt.ready.then(() => root.animate(
+    { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+    { duration: 560, easing: "cubic-bezier(.4,0,.2,1)", pseudoElement: "::view-transition-new(root)" },
+  )).catch(() => {});
+}
+// follow the OS setting until the user picks a theme explicitly
+window.matchMedia("(prefers-color-scheme: light)").addEventListener?.("change", (e) => { if (!store("rq.theme")) { S.theme = e.matches ? "light" : "dark"; document.documentElement.dataset.theme = S.theme; renderTop(); } });
+
+// ============================================================ boot
+function render() {
+  document.documentElement.lang = S.lang;
+  renderTop();
+  ({ intake: renderIntake, scan: renderScan, results: renderResults, failed: renderFailed })[S.view]();
+}
+async function boot() {
+  const params = new URLSearchParams(location.search);
+  render();
+  if (params.has("demo") || location.protocol === "file:") { S.mode = "demo"; S.status = null; return params.has("demo") && params.get("demo") === "run" ? startDemo(true) : render(); }
+  try {
+    S.status = await api("/status/");
+    S.mode = "live"; render(); refreshHistory();
+    const m = location.hash.match(/run=([0-9a-f-]{36})/i); if (m) openRun(m[1]);
+  } catch (e) { S.mode = "demo"; S.status = null; render(); }
+}
+boot();
+})();
+</script>
+<!-- {% endverbatim %} -->
+</body>
+</html>
